@@ -279,7 +279,7 @@
     body > *:not(#cvmode){display:none!important}
     #cvmode{display:block!important;position:static;background:none;backdrop-filter:none;padding:0;overflow:visible}
     .cvbar{display:none!important}
-    .sheet{box-shadow:none;border-radius:0;max-width:none;zoom:.95;min-height:312mm;display:flex;flex-direction:column;background:#0a0d1a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet{box-shadow:none;border-radius:0;max-width:none;zoom:.95;min-height:310mm;display:flex;flex-direction:column;background:#0a0d1a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .sheet .ex,.sheet .noprint{display:none}
     .sheet .hd{padding:22px 30px 18px}
     .sheet .col{padding:16px 28px 18px}.sheet .col+.col{padding-left:20px;padding-right:22px}
@@ -379,28 +379,33 @@ const PROFILE={
   github:'https://github.com/Hichamovixh', linkedin:'https://www.linkedin.com/in/hicham-djama-5186291b6/',
   summary:[
     `Je suis un profil <strong>hybride</strong> : réseaux, systèmes, cybersécurité et développement. Ce qui me plaît, c'est de comprendre une infrastructure de bout en bout, du câble jusqu'au cloud, du paquet réseau jusqu'à l'application qui tourne dessus, puis de la rendre <strong>plus fiable, plus sûre et plus automatisée</strong>.`,
-    `Depuis septembre 2024, je suis <strong>administrateur réseaux et systèmes à l'INSEI</strong>. J'y gère une grande partie du <strong>réseau et des switchs</strong>, j'ai piloté de A à Z le <strong>déploiement de Microsoft 365</strong> (planification, configuration, administration), et j'automatise le service avec des <strong>scripts PowerShell planifiés</strong> qui traitent les demandes. Fort de ma licence de développeur web, je m'occupe aussi de tout le côté développement.`],
+    `Depuis septembre 2024, je suis <strong>administrateur réseaux et systèmes à l'INSEI</strong>. J'y gère une grande partie du <strong>réseau et des switchs</strong>, j'ai piloté de A à Z le <strong>déploiement de Microsoft 365</strong> (planification, configuration, administration), et j'automatise le service avec des <strong>scripts PowerShell planifiés</strong> qui traitent les demandes. Fort de ma licence de développeur web, je m'occupe aussi de tout le côté développement.`,
+    `En parallèle, je développe <strong>Signes</strong>, une application mobile (iOS, Android, web) pour apprendre la <strong>Langue des Signes Française</strong> en jouant, en <strong>React Native et TypeScript</strong>, et j'accompagne en <strong>indépendant</strong> des TPE et des indépendants : Microsoft 365, réseau, sites et automatisations.`],
+  // Profil court de la version CV imprimable (une page A4) : les missions détaillées sont déjà dans « Expérience ».
+  cvSummary:[
+    `Profil <strong>hybride</strong> réseaux, systèmes, cybersécurité et développement : je comprends une infrastructure de bout en bout, du switch au cloud jusqu'à l'application, et je la rends <strong>plus fiable, plus sûre et plus automatisée</strong>. En parallèle, je développe <strong>Signes</strong>, une appli mobile en <strong>React Native / TypeScript</strong> pour apprendre la Langue des Signes Française.`],
   seekingText:`Un poste en <strong>CDI</strong> à <strong>Paris / Île-de-France</strong>, dans une équipe où je peux faire le lien entre l'infrastructure, la sécurité et le code, et continuer à monter en compétences sur des projets concrets.`
 };
 const MODULES=[
   ['Réseaux','configuration de parc réseau, switchs, VLAN'],
   ['Cybersécurité','protection des postes (Trend Micro Apex One), sécurisation'],
-  ['Systèmes & Cloud','Office 365 / Microsoft 365, Proxmox (virtualisation)'],
-  ['Développement','PowerShell, PHP, Python, SQL, applications web, UX/UI']];
+  ['Systèmes & Cloud','Microsoft 365 (Entra ID, Exchange Online), Proxmox (virtualisation)'],
+  ['Développement','TypeScript, React Native, Python, PowerShell, applis web et mobiles, UX/UI']];
 // [port, compétence] — port purement décoratif (thème « scan réseau »)
 const SKILLS=[
   {group:'réseaux', items:[['161','Configuration d\'un parc réseau'],['8021','Switchs (configuration, VLAN)']]},
-  {group:'systèmes & cloud', items:[['443','Office 365 / Microsoft 365 (déploiement, administration)'],['8006','Proxmox (virtualisation)']]},
-  {group:'cybersécurité', items:[['4343','Trend Micro Apex One (protection des postes)']]},
-  {group:'développement & automatisation', items:[['5985','PowerShell (scripts planifiés)'],['9000','PHP'],['8000','Python'],['5432','SQL'],['5173','UX / UI design web']]}];
+  {group:'systèmes & cloud', items:[['443','Microsoft 365 : déploiement et administration'],['636','Entra ID (comptes, groupes, accès) · Exchange Online'],['8006','Proxmox VE (virtualisation)']]},
+  {group:'cybersécurité', items:[['4343','Trend Micro Apex One (protection des postes)'],['389','Gestion des comptes et des droits d\'accès']]},
+  {group:'automatisation', items:[['5985','PowerShell (scripts planifiés)'],['8000','Python'],['5678','n8n'],['9418','Git, GitHub Actions (CI/CD)']]},
+  {group:'développement web & mobile', items:[['3000','TypeScript, JavaScript, HTML / CSS'],['8081','React, React Native (Expo)'],['9000','PHP, SQL'],['9229','Tests automatisés (Jest), ESLint'],['5173','UX / UI, accessibilité']]}];
 const CERTS=[
   {t:'Proxmox',d:'Virtualisation (Proxmox VE)'},
   {t:'Trend Micro Apex One',d:'Protection et sécurité des postes'}];
 const PROJECTS=[
-  {t:'Appli d\'apprentissage de la LSF',y:'',
-   s:`Application façon Duolingo pour apprendre la Langue des Signes Française, par petites leçons ludiques.`,
-   d:`Une application d'apprentissage <strong>façon Duolingo</strong>, mais pour la <strong>Langue des Signes Française (LSF)</strong> : apprendre à signer par petites leçons ludiques, pour rendre la LSF accessible à tous.`,
-   tags:['LSF','Apprentissage','Accessibilité']},
+  {t:'Signes, appli pour apprendre la LSF',y:'2026',
+   s:`Appli mobile iOS/Android/web façon Duolingo : 200+ signes, mini-jeux, révisions espacées, parcours thématiques ; React Native, TypeScript, tests.`,
+   d:`Application mobile (<strong>iOS, Android et web</strong>) pour apprendre la <strong>Langue des Signes Française</strong> en jouant : plus de 200 signes, mini-jeux générés automatiquement, XP, série et cœurs, <strong>révisions espacées</strong> (méthode des boîtes), alphabet et épellation, parcours thématiques (famille, santé…) avec examens, et rappels quotidiens. Chaque vidéo passe par une <strong>chaîne d'import</strong> qui trace sa licence et son auteur et exige une vérification humaine avant d'être montrée. Prochaine étape : la <strong>reconnaissance des signes par la caméra</strong>, en local dans le navigateur (MediaPipe, TensorFlow.js).`,
+   tags:['React Native','Expo','TypeScript','Jest','Accessibilité']},
   {t:'Atelier Factures',y:'2026',url:'https://github.com/Hichamovixh/atelier-factures',
    s:`Générateur de devis et factures : TVA par ligne, acompte, signature, export PDF ; données gardées en local.`,
    d:`Générateur de <strong>devis et factures</strong> personnalisés, en une seule page web : transformation d'un devis en facture, TVA réglable par ligne (et exonération art. 293 B du CGI), remise, acompte, mentions légales, logo et couleurs, <strong>signature dessinée</strong> et <strong>export PDF</strong>. Aucune installation, et aucune donnée envoyée à un serveur : tout reste dans le navigateur.`,
@@ -409,7 +414,7 @@ const PROJECTS=[
    s:`Dashboard des marchés mis à jour 4×/jour par GitHub Actions (collecteur Python, sources de secours, tests) ; alertes via n8n.`,
    d:`Tableau de bord des marchés (indices, taux, matières premières…) <strong>mis à jour automatiquement 4 fois par jour</strong> : un pipeline GitHub Actions lance les tests, exécute un collecteur Python sans dépendance avec <strong>sources de secours</strong> (si une source tombe, la dernière valeur est conservée et signalée), versionne les données et publie le site. Analyse hebdomadaire du lundi et <strong>alertes automatisées via n8n</strong>.`,
    tags:['Python','GitHub Actions','CI/CD','n8n','Tests unitaires']},
-  {t:'Veille d\'offres de missions',y:'2026',
+  {t:'Veille d\'offres de missions',y:'2026',cv:false,
    s:`Veille quotidienne par IA qui trie et résume les offres correspondant à un profil ; suivi des pistes et candidatures.`,
    d:`Plateforme de recherche d'opportunités pour une professionnelle freelance à Paris : chaque matin, une <strong>veille automatisée par IA</strong> parcourt les sites d'annonces, ne garde que les offres qui correspondent au profil recherché, les résume et les classe par urgence. S'y ajoutent le suivi des pistes, du réseau et de l'agenda, et des modèles de candidature, le tout <strong>stocké en local</strong> sur l'appareil.`,
    tags:['JavaScript','JSON','Automatisation IA','Veille']},
@@ -441,7 +446,11 @@ const PARCOURS=[
    missions:['Administration du réseau : configuration et gestion des switchs',
              'Déploiement complet de Microsoft 365 : planification, configuration, administration',
              'Automatisation du service et du traitement des demandes par scripts PowerShell planifiés',
-             'Développement des outils internes (côté dev)']}];
+             'Développement des outils internes (côté dev)']},
+  {type:'xp', t:'Indépendant · automatisation, web et informatique',w:'en parallèle du poste',d:'2026 → aujourd\'hui',
+   missions:['Microsoft 365, réseau et protection des postes pour TPE et indépendants',
+             'Sites avec prise de rendez-vous, devis et relances automatisés',
+             'Automatisations sur mesure (n8n, Python, PowerShell)']}];
 const EXEMPLE={competences:false, projets:false, parcours:false};
 /* =========================================================== */
 
@@ -644,7 +653,7 @@ $('openTerm').onclick=openTerm;$('tclose').onclick=closeTerm;
 
 const INTENTS=[
   {k:'services',re:/service|prestation|tarif|prix|combien|offre|freelance|ind[ée]pendant|mission|devis|factur|relance|site web|automatis|rendez|rdv/,a:`En indépendant, ${PROFILE.first} propose : relances automatiques et facture électronique pour auto-entrepreneurs, sites vitrines avec prise de rendez-vous, automatisations sur mesure et informatique de petite structure (Microsoft 365, réseau, sécurité). J'ouvre le détail.`},
-  {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : une appli façon Duolingo pour apprendre la LSF, un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
+  {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : Signes, une appli mobile façon Duolingo pour apprendre la LSF (React Native, TypeScript), un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
   {k:'competences',re:/comp[ée]t|skill|langage|techno|stack|sait faire|outil|niveau/,a:`Analyse terminée : configuration de parc réseau et switchs, Office 365, Proxmox, PowerShell, PHP, Python, SQL. Certifié Proxmox et Trend Micro Apex One.`},
   {k:'#cv',re:/\bcv\b|pdf|imprim|r[ée]sum[ée]/,a:`Je génère sa version CV, lisible et imprimable.`},
   {k:'parcours',re:/parcours|[ée]tud|dipl[oô]m|formation|exp[ée]rien|école|ecole/,a:`Je retrace son parcours, saut par saut.`},
@@ -722,7 +731,7 @@ function buildCV(){
       <div><h1>${P.name}</h1><div class="hl">${P.headline}</div></div></div>
     <div class="bd">
       <div class="col">
-        <h3>Profil</h3>${P.summary.map(p=>`<p>${p}</p>`).join('')}
+        <h3>Profil</h3>${(P.cvSummary||P.summary).map(p=>`<p>${p}</p>`).join('')}
         <p><strong>Recherche :</strong> ${P.seekingText.replace(/^Un poste/,'un poste')}</p>
         <h3>Expérience</h3>${ex('parcours')}${xp.map(it).join('')}
         <h3>Formation</h3>${edu.map(it).join('')}
