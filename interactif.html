@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://hichamdjama.fr/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3l25 14.5v29L32 61 7 46.5v-29z' fill='%2304050a' stroke='%235ef2ff' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='22' fill='%235ef2ff' text-anchor='middle'%3EHD%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hicham DJAMA", "jobTitle": "Administrateur réseaux et systèmes", "worksFor": {"@type": "Organization", "name": "INSEI"}, "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}, "url": "https://hichamdjama.fr/", "image": "https://hichamdjama.fr/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/hicham-djama-5186291b6/", "https://github.com/Hichamovixh"], "knowsAbout": ["Administration réseau", "Switchs", "VLAN", "Microsoft 365", "Office 365", "Proxmox", "Trend Micro Apex One", "PowerShell", "PHP", "Python", "SQL", "Développement web"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certification Proxmox"}, {"@type": "EducationalOccupationalCredential", "name": "Certification Trend Micro Apex One"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hicham DJAMA", "jobTitle": "Administrateur réseaux et systèmes", "worksFor": {"@type": "Organization", "name": "INSEI"}, "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}, "url": "https://hichamdjama.fr/", "image": "https://hichamdjama.fr/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/hicham-djama-5186291b6/", "https://github.com/Hichamovixh"], "knowsAbout": ["Administration réseau", "Switchs", "VLAN", "Microsoft 365", "Entra ID", "Exchange Online", "Proxmox", "Trend Micro Apex One", "PowerShell", "PHP", "Python", "SQL", "TypeScript", "React Native", "Node.js", "Playwright", "Développement web", "Accessibilité numérique"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certification Proxmox"}, {"@type": "EducationalOccupationalCredential", "name": "Certification Trend Micro Apex One"}]}</script>
 <link rel="canonical" href="https://hichamdjama.fr/interactif.html">
 <link rel="preload" as="image" href="assets/portail.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded.woff2" crossorigin>
@@ -259,7 +259,6 @@
   .sheet ul{margin:5px 0 0;padding-left:16px;color:var(--ink2);font-size:12.5px}
   .sheet li{margin-bottom:2px}
   .sheet li::marker{color:var(--acc)}
-  .sheet .tg{margin-top:3px;font-size:11.5px;color:var(--ink3)}
   .sheet .sk{margin-bottom:12px}
   .sheet .sk b{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
   .sheet .sk ul{margin-top:0}
@@ -284,7 +283,7 @@
     .sheet .col{padding:6mm 7mm 8mm 13mm}.sheet .col+.col{padding:6mm 10mm 8mm 6mm}
     .sheet h3{font-size:8.6pt;margin:4.5mm 0 2mm;padding-bottom:1mm}
     .sheet .it{margin-bottom:3mm}.sheet .it b{font-size:10.2pt}.sheet .it .dt,.sheet .it .org{font-size:9pt}
-    .sheet .it p,.sheet ul{font-size:9.2pt}.sheet .tg{font-size:8.4pt}
+    .sheet .it p,.sheet ul{font-size:9.2pt}
     .sheet .sk{margin-bottom:2.6mm}.sheet .sk b,.sheet .ed b{font-size:9.4pt}.sheet .ed span{font-size:8.8pt}.sheet .ed{margin-bottom:2.4mm}
     .sheet .ed1{margin-bottom:1.6mm}.sheet .ed1 b{font-size:9.6pt}.sheet .ed1 span{font-size:8.8pt}
   }
@@ -396,7 +395,7 @@ const SKILLS=[
   {group:'systèmes & cloud', items:[['443','Microsoft 365 : déploiement et administration'],['636','Entra ID (comptes, groupes, accès) · Exchange Online'],['8006','Proxmox VE (virtualisation)']]},
   {group:'cybersécurité', items:[['4343','Trend Micro Apex One (protection des postes)'],['389','Gestion des comptes et des droits d\'accès']]},
   {group:'automatisation', items:[['5985','PowerShell (scripts planifiés)'],['8000','Python'],['5678','n8n'],['9418','Git, GitHub Actions (CI/CD)']]},
-  {group:'développement web & mobile', items:[['3000','TypeScript, JavaScript, HTML / CSS'],['8081','React, React Native (Expo)'],['9000','PHP, SQL'],['9229','Tests automatisés (Jest), ESLint'],['5173','UX / UI, accessibilité']]}];
+  {group:'développement web & mobile', items:[['3000','TypeScript, JavaScript, Node.js, HTML / CSS'],['8081','React, React Native (Expo)'],['9000','PHP, SQL'],['9229','Tests automatisés (Jest, Playwright), ESLint'],['5173','UX / UI, accessibilité']]}];
 const CERTS=[
   {t:'Proxmox',d:'Virtualisation (Proxmox VE)'},
   {t:'Trend Micro Apex One',d:'Protection et sécurité des postes'}];
@@ -405,6 +404,10 @@ const PROJECTS=[
    s:`Appli mobile iOS/Android/web façon Duolingo : 200+ signes, mini-jeux, révisions espacées, parcours thématiques ; React Native, TypeScript, tests.`,
    d:`Application mobile (<strong>iOS, Android et web</strong>) pour apprendre la <strong>Langue des Signes Française</strong> en jouant : plus de 200 signes, mini-jeux générés automatiquement, XP, série et cœurs, <strong>révisions espacées</strong> (méthode des boîtes), alphabet et épellation, parcours thématiques (famille, santé…) avec examens, et rappels quotidiens. Chaque vidéo passe par une <strong>chaîne d'import</strong> qui trace sa licence et son auteur et exige une vérification humaine avant d'être montrée. Prochaine étape : la <strong>reconnaissance des signes par la caméra</strong>, en local dans le navigateur (MediaPipe, TensorFlow.js).`,
    tags:['React Native','Expo','TypeScript','Jest','Accessibilité']},
+  {t:'Loupe Web',y:'2026',site:'https://loupeweb.tech/',
+   s:`Test gratuit de site web en 2 minutes dans un vrai navigateur : accessibilité (EAA), sécurité, mentions légales, cookies, SEO, rapidité.`,
+   d:`Outil en ligne qui <strong>analyse un site en 2 minutes dans un vrai navigateur</strong> : accessibilité (European Accessibility Act), sécurité passive, mentions légales et cookies, référencement, images et rapidité, avec un <strong>rapport clair pour les PME</strong>.`,
+   tags:['Node.js','Playwright','Accessibilité','Stripe']},
   {t:'Atelier Factures',y:'2026',url:'https://github.com/Hichamovixh/atelier-factures',
    s:`Générateur de devis et factures : TVA par ligne, acompte, signature, export PDF ; données gardées en local.`,
    d:`Générateur de <strong>devis et factures</strong> personnalisés, en une seule page web : transformation d'un devis en facture, TVA réglable par ligne (et exonération art. 293 B du CGI), remise, acompte, mentions légales, logo et couleurs, <strong>signature dessinée</strong> et <strong>export PDF</strong>. Aucune installation, et aucune donnée envoyée à un serveur : tout reste dans le navigateur.`,
@@ -486,7 +489,7 @@ const SECTIONS = {
   projets:{label:'Projets', ip:'10.0.0.4', port:'443', html:`
     <h2 class="dec">Projets</h2>
     ${exBadge('projets')}
-    ${PROJECTS.map(p=>proj(p.t,p.y,p.d,p.tags,p.url)).join('')}`},
+    ${PROJECTS.map(p=>proj(p.t,p.y,p.d,p.tags,p.url,p.site)).join('')}`},
   parcours:{label:'Parcours', ip:'10.0.0.5', port:'8080', html:`
     <h2 class="dec">Trajectoire</h2>
     <p class="sub">traceroute avenir — 30 sauts max</p>
@@ -515,7 +518,7 @@ const SECTIONS = {
 };
 
 function row(p,s,n){return `<tr><td>${p}/tcp</td><td class="${s}">${s==='open'?'open':'filtered'}</td><td>${n}</td></tr>`}
-function proj(t,y,d,tags,url){return `<div class="proj"><div class="top"><h4>${t}</h4><span class="yr">${y||''}${url?`${y?' · ':''}<a href="${url}" target="_blank" rel="noopener">code ↗</a>`:''}</span></div><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
+function proj(t,y,d,tags,url,site){const ln=[site?`<a href="${site}" target="_blank" rel="noopener">site ↗</a>`:'',url?`<a href="${url}" target="_blank" rel="noopener">code ↗</a>`:''].filter(Boolean).join(' · ');return `<div class="proj"><div class="top"><h4>${t}</h4><span class="yr">${[y,ln].filter(Boolean).join(' · ')}</span></div><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
 function hop(n,t,w,d,mis){const ms=(n*3.2+Math.random()*4).toFixed(1);const meta=[w,d?`<span class="ms">${d}</span>`:''].filter(Boolean).join(' · ');return `<li><span class="hop">${String(n).padStart(2,'0')}</span><div><div class="t">${t}</div><div class="w">${meta?meta+' · ':''}${ms} ms</div>${mis?`<ul class="mis">${mis.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div></li>`}
 function copyMail(b){try{navigator.clipboard.writeText(EMAIL).then(()=>{b.textContent='copié ✓'},()=>{b.textContent='sélectionne le texte'})}catch(e){b.textContent='sélectionne le texte'}}
 
@@ -652,7 +655,7 @@ $('openTerm').onclick=openTerm;$('tclose').onclick=closeTerm;
 
 const INTENTS=[
   {k:'services',re:/service|prestation|tarif|prix|combien|offre|freelance|ind[ée]pendant|mission|devis|factur|relance|site web|automatis|rendez|rdv/,a:`En indépendant, ${PROFILE.first} propose : relances automatiques et facture électronique pour auto-entrepreneurs, sites vitrines avec prise de rendez-vous, automatisations sur mesure et informatique de petite structure (Microsoft 365, réseau, sécurité). J'ouvre le détail.`},
-  {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : Signes, une appli mobile façon Duolingo pour apprendre la LSF (React Native, TypeScript), un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
+  {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : Signes, une appli mobile façon Duolingo pour apprendre la LSF (React Native, TypeScript), Loupe Web, un test gratuit de site web (accessibilité, sécurité, SEO) sur loupeweb.tech, un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
   {k:'competences',re:/comp[ée]t|skill|langage|techno|stack|sait faire|outil|niveau/,a:`Analyse terminée : configuration de parc réseau et switchs, Office 365, Proxmox, PowerShell, PHP, Python, SQL. Certifié Proxmox et Trend Micro Apex One.`},
   {k:'#cv',re:/\bcv\b|pdf|imprim|r[ée]sum[ée]/,a:`Je génère sa version CV, lisible et imprimable.`},
   {k:'parcours',re:/parcours|[ée]tud|dipl[oô]m|formation|exp[ée]rien|école|ecole/,a:`Je retrace son parcours, saut par saut.`},
@@ -732,8 +735,8 @@ function buildCV(){
       ${h.w?`<div class="org">${h.w}</div>`:''}
       ${h.missions?`<ul>${h.missions.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`;
   const proj=p=>`<div class="it">
-      <div class="l1"><b>${p.t}</b><span class="dt">${[p.y,p.url?court(p.url):''].filter(Boolean).join(' · ')}</span></div>
-      <p>${p.s||p.d}</p><div class="tg">${p.tags.join(' · ')}</div></div>`;
+      <div class="l1"><b>${p.t}</b><span class="dt">${[p.y,p.site?court(p.site):p.url?court(p.url):''].filter(Boolean).join(' · ')}</span></div>
+      <p>${p.s||p.d}</p></div>`;
   const diplome=h=>`<div class="ed1"><b>${h.t}</b>${h.w?`<span>${h.w}</span>`:''}</div>`;
   const titreDe=g=>g.group.charAt(0).toUpperCase()+g.group.slice(1);
   return `<div class="sheet">
