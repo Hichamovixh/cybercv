@@ -13,11 +13,12 @@
 <meta property="og:image" content="https://hichamdjama.fr/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3l25 14.5v29L32 61 7 46.5v-29z' fill='%2304050a' stroke='%235ef2ff' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='22' fill='%235ef2ff' text-anchor='middle'%3EHD%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hicham DJAMA", "jobTitle": "Administrateur réseaux et systèmes", "worksFor": {"@type": "Organization", "name": "INSEI"}, "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}, "url": "https://hichamdjama.fr/", "image": "https://hichamdjama.fr/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/hicham-djama-5186291b6/", "https://github.com/Hichamovixh"], "knowsAbout": ["Administration réseau", "Switchs", "VLAN", "Microsoft 365", "Office 365", "Proxmox", "Trend Micro Apex One", "PowerShell", "PHP", "Python", "SQL", "Développement web"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certification Proxmox"}, {"@type": "EducationalOccupationalCredential", "name": "Certification Trend Micro Apex One"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hicham DJAMA", "jobTitle": "Administrateur réseaux et systèmes", "worksFor": {"@type": "Organization", "name": "INSEI"}, "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}, "url": "https://hichamdjama.fr/", "image": "https://hichamdjama.fr/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/hicham-djama-5186291b6/", "https://github.com/Hichamovixh"], "knowsAbout": ["Administration réseau", "Switchs", "VLAN", "Microsoft 365", "Entra ID", "Exchange Online", "Proxmox", "Trend Micro Apex One", "PowerShell", "PHP", "Python", "SQL", "TypeScript", "React Native", "Node.js", "Playwright", "Développement web", "Accessibilité numérique"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certification Proxmox"}, {"@type": "EducationalOccupationalCredential", "name": "Certification Trend Micro Apex One"}]}</script>
 <link rel="canonical" href="https://hichamdjama.fr/interactif.html">
 <link rel="preload" as="image" href="assets/portail.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded.woff2" crossorigin>
 <style>
+  @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2-variations"),url(assets/fonts/inter.woff2) format("woff2")}
   @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/space-grotesk.woff2) format("woff2-variations"),url(assets/fonts/space-grotesk.woff2) format("woff2")}
   @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format("woff2-variations"),url(assets/fonts/jetbrains-mono.woff2) format("woff2")}
   @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/unbounded.woff2) format("woff2-variations"),url(assets/fonts/unbounded.woff2) format("woff2")}
@@ -231,66 +232,60 @@
   .cvbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:10px;padding:14px;z-index:61;background:linear-gradient(180deg,rgba(3,4,10,.95),transparent)}
   .cvbar button{font-family:var(--mono);font-size:12px;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:rgba(14,18,32,.9);color:var(--text)}
   .cvbar button.pri{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04050a;border:0;font-weight:700}
-  .sheet{max-width:820px;margin:0 auto;background:linear-gradient(160deg,rgba(18,22,44,.96),rgba(6,8,16,.97));color:#c9d4f0;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(94,242,255,.3),0 0 60px rgba(139,92,255,.12);font-family:var(--sans);overflow:hidden}
-  .sheet .hd{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center;padding:34px 40px 26px;background:rgba(4,5,10,.6);color:#e9efff;position:relative}
-  .sheet .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#5ef2ff,#8b5cff)}
-  .sheet .hd img{width:96px;height:120px;object-fit:cover;object-position:top}
-  .sheet h1{font-family:var(--disp);font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1}
-  .sheet .hl{font-family:var(--mono);font-size:12px;color:#5ef2ff;margin-top:8px;letter-spacing:.04em}
-  .sheet .ct{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12.5px;color:#b8c3e0}
-  .sheet .ct a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(184,195,224,.5)}
-  .sheet .bd{display:grid;grid-template-columns:1.55fr 1fr;gap:0}
-  .sheet .col{padding:26px 40px 34px}
-  .sheet .col+.col{background:rgba(255,255,255,.025);border-left:1px solid rgba(120,160,255,.12);padding-left:28px;padding-right:32px}
-  .sheet h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#5ef2ff;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  /* ---- CV : mise en page sobre, lisible et imprimable sur une page A4 ---- */
+  .sheet{--ink:#14171f;--ink2:#4a5263;--ink3:#7a8396;--acc:#1f4fd1;--line:#dfe3ea;--soft:#f4f6fa;
+    max-width:820px;margin:0 auto;background:#fff;color:var(--ink);font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.5;
+    border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
+  .sheet a{color:inherit;text-decoration:none}
+  .sheet strong{font-weight:600;color:var(--ink)}
+  .sheet .hd{display:flex;gap:22px;align-items:center;padding:34px 40px 22px;border-bottom:3px solid var(--acc)}
+  .sheet .hd img{width:84px;height:104px;object-fit:cover;object-position:top;border-radius:4px;flex:none}
+  .sheet h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+  .sheet .hl{font-size:15px;font-weight:500;color:var(--acc);margin-top:4px}
+  .sheet .ct{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+  .sheet .ct a:hover{color:var(--acc)}
+  .sheet .bd{display:grid;grid-template-columns:1fr 250px}
+  .sheet .col{padding:24px 32px 28px 40px}
+  .sheet .col+.col{padding:24px 32px 28px 26px;background:var(--soft);border-left:1px solid var(--line)}
+  .sheet h3{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:22px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line)}
   .sheet h3:first-child{margin-top:0}
-  .sheet h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(94,242,255,.35),transparent)}
-  .sheet p{font-size:13.5px;line-height:1.6;color:#b4c0e0;margin-bottom:8px}
-  .sheet strong{color:#fff}
-  .sheet .it{margin-bottom:12px;padding-left:14px;border-left:2px solid #8b5cff}
-  .sheet .it b{display:block;font-size:14px;color:#fff}
-  .sheet .it span{font-family:var(--mono);font-size:11px;color:#7381a3}
-  .sheet .it p{margin:4px 0 0;font-size:12.5px}
-  .sheet .skl li::marker,.sheet .cvm li::marker{color:#8b5cff}
-  .sheet .col+.col{display:flex;flex-direction:column}
-  .sheet .coord{margin-top:auto;padding-top:6px}
-  .sheet .coord .hl{font-family:var(--mono);font-size:10.5px;color:#5ef2ff;line-height:1.6;margin:0 0 8px}
-  .sheet .coord ul{list-style:none;margin:0;padding:0;font-size:12.5px;color:#c9d4f0}
-  .sheet .coord li{display:grid;grid-template-columns:30px 1fr;align-items:baseline;margin-bottom:5px;word-break:break-word}
-  .sheet .coord b{font-family:var(--mono);font-size:10px;color:#8b5cff;font-weight:700}
-  .sheet .coord a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(184,195,224,.4)}
-  .sheet .hd{padding-top:26px!important;padding-bottom:22px!important}
-  .sheet .skl{margin:0 0 0 14px;padding:0;font-size:12.5px;color:#b4c0e0;line-height:1.55}
-  .sheet .cvm{margin:5px 0 0 14px;padding:0;font-size:12.5px;color:#b4c0e0;line-height:1.5}
-  .sheet .cvm li{margin-bottom:1px}
-  .sheet .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-  .sheet .tg i{font-style:normal;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:10px;border:1px solid rgba(139,92,255,.4);color:#c7b6ff}
+  .sheet p{margin:0 0 6px;color:var(--ink2)}
+  .sheet .it{margin-bottom:14px;break-inside:avoid}
+  .sheet .it .l1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .sheet .it b{font-size:14px;font-weight:600}
+  .sheet .it .dt{font-size:12px;color:var(--ink3);white-space:nowrap}
+  .sheet .it .org{font-size:12.5px;color:var(--acc);font-weight:500;margin-top:1px}
+  .sheet .it p{margin:3px 0 0;font-size:12.5px}
+  .sheet ul{margin:5px 0 0;padding-left:16px;color:var(--ink2);font-size:12.5px}
+  .sheet li{margin-bottom:2px}
+  .sheet li::marker{color:var(--acc)}
   .sheet .sk{margin-bottom:12px}
-  .sheet .sk b{font-family:var(--mono);font-size:11px;color:#fff;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
-  .sheet .sk div{display:grid;grid-template-columns:1fr 58px;gap:8px;align-items:center;font-size:12px;color:#2b3446;margin-bottom:4px}
-  .sheet .sk em{height:4px;border-radius:4px;background:#dfe4f0;position:relative;overflow:hidden;display:block}
-  .sheet .sk em::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,#14b8c8,#6b46e5)}
-  .sheet .ex{font-family:var(--mono);font-size:9.5px;color:#b06b00;background:#fff4e0;border:1px dashed #f0b45a;border-radius:6px;padding:4px 7px;margin:-2px 0 10px;display:inline-block}
-  .sheet .ft{padding:12px 40px;font-family:var(--mono);font-size:10px;color:#7381a3;border-top:1px solid rgba(120,160,255,.14);display:flex;justify-content:space-between}
-  @media (max-width:700px){.sheet .bd{grid-template-columns:1fr}.sheet .hd{grid-template-columns:70px 1fr;padding:24px 22px}.sheet .hd img{width:70px;height:88px}.sheet h1{font-size:24px}.sheet .col,.sheet .col+.col{padding:22px}.sheet .ft{padding:12px 22px}}
+  .sheet .sk b{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
+  .sheet .sk ul{margin-top:0}
+  .sheet .ed{margin-bottom:10px}
+  .sheet .ed b{display:block;font-size:12.5px;font-weight:600}
+  .sheet .ed span{font-size:12px;color:var(--ink3)}
+  .sheet .ed1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px}
+  .sheet .ed1 b{font-size:13px;font-weight:600}
+  .sheet .ed1 span{font-size:12px;color:var(--ink3);text-align:right}
+  @media (max-width:700px){.sheet .hd{padding:24px 20px 18px;flex-direction:column;align-items:flex-start}.sheet h1{font-size:25px}
+    .sheet .bd{grid-template-columns:1fr}.sheet .col,.sheet .col+.col{padding:20px;border-left:0}.sheet .it .l1{flex-direction:column;gap:0}}
   @media print{
     @page{size:A4;margin:0}
-    html,body{overflow:visible!important;background:#070912!important;height:auto!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    html,body{overflow:visible!important;background:#fff!important;height:auto!important}
     body > *:not(#cvmode){display:none!important}
     #cvmode{display:block!important;position:static;background:none;backdrop-filter:none;padding:0;overflow:visible}
     .cvbar{display:none!important}
-    .sheet{box-shadow:none;border-radius:0;max-width:none;zoom:.95;min-height:312mm;display:flex;flex-direction:column;background:#0a0d1a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sheet .ex,.sheet .noprint{display:none}
-    .sheet .hd{padding:22px 30px 18px}
-    .sheet .col{padding:16px 28px 18px}.sheet .col+.col{padding-left:20px;padding-right:22px}
-    .sheet h3{margin:12px 0 6px}
-    .sheet p{font-size:11.5px;line-height:1.48;margin-bottom:5px}
-    .sheet .it{margin-bottom:7px}.sheet .it b{font-size:12.5px}.sheet .it p{font-size:11px;margin-top:2px}
-    .sheet .cvm,.sheet .skl{font-size:11px;line-height:1.4}
-    .sheet .coord ul{font-size:11px}.sheet .coord li{margin-bottom:3px}
-    .sheet .sk{margin-bottom:8px}.sheet .sk div{font-size:11px;margin-bottom:2px}
-    .sheet .ft{padding:8px 30px;margin-top:auto}
-    .sheet .bd{flex:1}
+    .sheet{width:210mm;height:297mm;max-width:none;border-radius:0;box-shadow:none;font-size:9.6pt;line-height:1.42;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet .hd{padding:11mm 13mm 6mm}
+    .sheet h1{font-size:22pt}.sheet .hl{font-size:11pt}.sheet .ct{font-size:9pt;margin-top:3mm}
+    .sheet .bd{flex:1;grid-template-columns:1fr 62mm}
+    .sheet .col{padding:6mm 7mm 8mm 13mm}.sheet .col+.col{padding:6mm 10mm 8mm 6mm}
+    .sheet h3{font-size:8.6pt;margin:4.5mm 0 2mm;padding-bottom:1mm}
+    .sheet .it{margin-bottom:3mm}.sheet .it b{font-size:10.2pt}.sheet .it .dt,.sheet .it .org{font-size:9pt}
+    .sheet .it p,.sheet ul{font-size:9.2pt}
+    .sheet .sk{margin-bottom:2.6mm}.sheet .sk b,.sheet .ed b{font-size:9.4pt}.sheet .ed span{font-size:8.8pt}.sheet .ed{margin-bottom:2.4mm}
+    .sheet .ed1{margin-bottom:1.6mm}.sheet .ed1 b{font-size:9.6pt}.sheet .ed1 span{font-size:8.8pt}
   }
   @media (max-width:700px){
     .hud .meta{display:none}
@@ -379,37 +374,49 @@ const PROFILE={
   github:'https://github.com/Hichamovixh', linkedin:'https://www.linkedin.com/in/hicham-djama-5186291b6/',
   summary:[
     `Je suis un profil <strong>hybride</strong> : réseaux, systèmes, cybersécurité et développement. Ce qui me plaît, c'est de comprendre une infrastructure de bout en bout, du câble jusqu'au cloud, du paquet réseau jusqu'à l'application qui tourne dessus, puis de la rendre <strong>plus fiable, plus sûre et plus automatisée</strong>.`,
-    `Depuis septembre 2024, je suis <strong>administrateur réseaux et systèmes à l'INSEI</strong>. J'y gère une grande partie du <strong>réseau et des switchs</strong>, j'ai piloté de A à Z le <strong>déploiement de Microsoft 365</strong> (planification, configuration, administration), et j'automatise le service avec des <strong>scripts PowerShell planifiés</strong> qui traitent les demandes. Fort de ma licence de développeur web, je m'occupe aussi de tout le côté développement.`],
+    `Depuis septembre 2024, je suis <strong>administrateur réseaux et systèmes à l'INSEI</strong>. J'y gère une grande partie du <strong>réseau et des switchs</strong>, j'ai piloté de A à Z le <strong>déploiement de Microsoft 365</strong> (planification, configuration, administration), et j'automatise le service avec des <strong>scripts PowerShell planifiés</strong> qui traitent les demandes. Fort de ma licence de développeur web, je m'occupe aussi de tout le côté développement.`,
+    `En parallèle, je développe <strong>Signes</strong>, une application mobile (iOS, Android, web) pour apprendre la <strong>Langue des Signes Française</strong> en jouant, en <strong>React Native et TypeScript</strong>, et j'accompagne en <strong>indépendant</strong> des TPE et des indépendants : Microsoft 365, réseau, sites et automatisations.`],
+  cvTitle:'Administrateur réseaux & systèmes · Développeur web et mobile',   // titre affiché sous le nom, dans le CV
+  cvPhoto:'',                                   // photo du CV (ex. 'assets/photo-cv.jpg', format portrait) — vide = pas de photo
+  site:'https://hichamdjama.fr',
+  // Profil court de la version CV imprimable (une page A4) : les missions détaillées sont déjà dans « Expérience ».
+  cvSummary:[
+    `Profil <strong>hybride</strong> réseaux, systèmes, cybersécurité et développement : je comprends une infrastructure de bout en bout, du switch au cloud jusqu'à l'application, et je la rends <strong>plus fiable, plus sûre et plus automatisée</strong>. En parallèle, je développe <strong>Signes</strong>, une appli mobile en <strong>React Native / TypeScript</strong> pour apprendre la Langue des Signes Française.`],
   seekingText:`Un poste en <strong>CDI</strong> à <strong>Paris / Île-de-France</strong>, dans une équipe où je peux faire le lien entre l'infrastructure, la sécurité et le code, et continuer à monter en compétences sur des projets concrets.`
 };
 const MODULES=[
   ['Réseaux','configuration de parc réseau, switchs, VLAN'],
   ['Cybersécurité','protection des postes (Trend Micro Apex One), sécurisation'],
-  ['Systèmes & Cloud','Office 365 / Microsoft 365, Proxmox (virtualisation)'],
-  ['Développement','PowerShell, PHP, Python, SQL, applications web, UX/UI']];
+  ['Systèmes & Cloud','Microsoft 365 (Entra ID, Exchange Online), Proxmox (virtualisation)'],
+  ['Développement','TypeScript, React Native, Python, PowerShell, applis web et mobiles, UX/UI']];
 // [port, compétence] — port purement décoratif (thème « scan réseau »)
 const SKILLS=[
   {group:'réseaux', items:[['161','Configuration d\'un parc réseau'],['8021','Switchs (configuration, VLAN)']]},
-  {group:'systèmes & cloud', items:[['443','Office 365 / Microsoft 365 (déploiement, administration)'],['8006','Proxmox (virtualisation)']]},
-  {group:'cybersécurité', items:[['4343','Trend Micro Apex One (protection des postes)']]},
-  {group:'développement & automatisation', items:[['5985','PowerShell (scripts planifiés)'],['9000','PHP'],['8000','Python'],['5432','SQL'],['5173','UX / UI design web']]}];
+  {group:'systèmes & cloud', items:[['443','Microsoft 365 : déploiement et administration'],['636','Entra ID (comptes, groupes, accès) · Exchange Online'],['8006','Proxmox VE (virtualisation)']]},
+  {group:'cybersécurité', items:[['4343','Trend Micro Apex One (protection des postes)'],['389','Gestion des comptes et des droits d\'accès']]},
+  {group:'automatisation', items:[['5985','PowerShell (scripts planifiés)'],['8000','Python'],['5678','n8n'],['9418','Git, GitHub Actions (CI/CD)']]},
+  {group:'développement web & mobile', items:[['3000','TypeScript, JavaScript, Node.js, HTML / CSS'],['8081','React, React Native (Expo)'],['9000','PHP, SQL'],['9229','Tests automatisés (Jest, Playwright), ESLint'],['5173','UX / UI, accessibilité']]}];
 const CERTS=[
   {t:'Proxmox',d:'Virtualisation (Proxmox VE)'},
   {t:'Trend Micro Apex One',d:'Protection et sécurité des postes'}];
 const PROJECTS=[
-  {t:'Appli d\'apprentissage de la LSF',y:'',
-   s:`Application façon Duolingo pour apprendre la Langue des Signes Française, par petites leçons ludiques.`,
-   d:`Une application d'apprentissage <strong>façon Duolingo</strong>, mais pour la <strong>Langue des Signes Française (LSF)</strong> : apprendre à signer par petites leçons ludiques, pour rendre la LSF accessible à tous.`,
-   tags:['LSF','Apprentissage','Accessibilité']},
+  {t:'Signes, appli pour apprendre la LSF',y:'2026',
+   s:`Appli mobile iOS/Android/web façon Duolingo : 200+ signes, mini-jeux, révisions espacées, parcours thématiques ; React Native, TypeScript, tests.`,
+   d:`Application mobile (<strong>iOS, Android et web</strong>) pour apprendre la <strong>Langue des Signes Française</strong> en jouant : plus de 200 signes, mini-jeux générés automatiquement, XP, série et cœurs, <strong>révisions espacées</strong> (méthode des boîtes), alphabet et épellation, parcours thématiques (famille, santé…) avec examens, et rappels quotidiens. Chaque vidéo passe par une <strong>chaîne d'import</strong> qui trace sa licence et son auteur et exige une vérification humaine avant d'être montrée. Prochaine étape : la <strong>reconnaissance des signes par la caméra</strong>, en local dans le navigateur (MediaPipe, TensorFlow.js).`,
+   tags:['React Native','Expo','TypeScript','Jest','Accessibilité']},
+  {t:'Loupe Web',y:'2026',site:'https://loupeweb.tech/',
+   s:`Test gratuit de site web en 2 minutes dans un vrai navigateur : accessibilité (EAA), sécurité, mentions légales, cookies, SEO, rapidité.`,
+   d:`Outil en ligne qui <strong>analyse un site en 2 minutes dans un vrai navigateur</strong> : accessibilité (European Accessibility Act), sécurité passive, mentions légales et cookies, référencement, images et rapidité, avec un <strong>rapport clair pour les PME</strong>.`,
+   tags:['Node.js','Playwright','Accessibilité','Stripe']},
   {t:'Atelier Factures',y:'2026',url:'https://github.com/Hichamovixh/atelier-factures',
    s:`Générateur de devis et factures : TVA par ligne, acompte, signature, export PDF ; données gardées en local.`,
    d:`Générateur de <strong>devis et factures</strong> personnalisés, en une seule page web : transformation d'un devis en facture, TVA réglable par ligne (et exonération art. 293 B du CGI), remise, acompte, mentions légales, logo et couleurs, <strong>signature dessinée</strong> et <strong>export PDF</strong>. Aucune installation, et aucune donnée envoyée à un serveur : tout reste dans le navigateur.`,
    tags:['JavaScript','HTML / CSS','localStorage','Export PDF']},
   {t:'Ronde de marché',y:'2026',url:'https://github.com/Hichamovixh/ronde-marche',
-   s:`Dashboard des marchés mis à jour 4×/jour par GitHub Actions (collecteur Python, sources de secours, tests) ; alertes via n8n.`,
+   s:`Tableau de bord des marchés mis à jour 4 fois par jour par GitHub Actions (collecteur Python, sources de secours, tests) ; alertes via n8n.`,
    d:`Tableau de bord des marchés (indices, taux, matières premières…) <strong>mis à jour automatiquement 4 fois par jour</strong> : un pipeline GitHub Actions lance les tests, exécute un collecteur Python sans dépendance avec <strong>sources de secours</strong> (si une source tombe, la dernière valeur est conservée et signalée), versionne les données et publie le site. Analyse hebdomadaire du lundi et <strong>alertes automatisées via n8n</strong>.`,
    tags:['Python','GitHub Actions','CI/CD','n8n','Tests unitaires']},
-  {t:'Veille d\'offres de missions',y:'2026',
+  {t:'Veille d\'offres de missions',y:'2026',cv:false,
    s:`Veille quotidienne par IA qui trie et résume les offres correspondant à un profil ; suivi des pistes et candidatures.`,
    d:`Plateforme de recherche d'opportunités pour une professionnelle freelance à Paris : chaque matin, une <strong>veille automatisée par IA</strong> parcourt les sites d'annonces, ne garde que les offres qui correspondent au profil recherché, les résume et les classe par urgence. S'y ajoutent le suivi des pistes, du réseau et de l'agenda, et des modèles de candidature, le tout <strong>stocké en local</strong> sur l'appareil.`,
    tags:['JavaScript','JSON','Automatisation IA','Veille']},
@@ -434,14 +441,18 @@ const SERVICES=[
 // type : 'xp' (expérience) ou 'edu' (formation)
 // ex:true = ligne d'exemple, à remplacer (un petit badge l'indique) ; missions : liste affichée sous l'étape
 const PARCOURS=[
-  {type:'edu',t:'Bac — Systèmes et réseaux informatiques',w:'',d:''},
-  {type:'edu',t:'Licence — Développeur web',w:'',d:''},
-  {type:'edu',t:'Designer web UX/UI — niveau licence (Bac+3)',w:'Doranco',d:''},
+  {type:'edu',t:'Systèmes et réseaux informatiques',w:'Baccalauréat',d:''},
+  {type:'edu',t:'Développeur web',w:'Licence',d:''},
+  {type:'edu',t:'Designer web UX/UI',w:'Niveau licence (Bac+3) · Doranco',d:''},
   {type:'xp', t:'Administrateur réseaux & systèmes',w:'INSEI · CDI',d:'sept. 2024 → aujourd\'hui',dur:true,
    missions:['Administration du réseau : configuration et gestion des switchs',
              'Déploiement complet de Microsoft 365 : planification, configuration, administration',
              'Automatisation du service et du traitement des demandes par scripts PowerShell planifiés',
-             'Développement des outils internes (côté dev)']}];
+             'Développement des outils internes (côté dev)']},
+  {type:'xp', t:'Indépendant : automatisation, web et informatique',w:'TPE et indépendants · en parallèle du poste',d:'2026 → aujourd\'hui',
+   missions:['Microsoft 365, réseau et protection des postes pour TPE et indépendants',
+             'Sites avec prise de rendez-vous, devis et relances automatisés',
+             'Automatisations sur mesure (n8n, Python, PowerShell)']}];
 const EXEMPLE={competences:false, projets:false, parcours:false};
 /* =========================================================== */
 
@@ -478,7 +489,7 @@ const SECTIONS = {
   projets:{label:'Projets', ip:'10.0.0.4', port:'443', html:`
     <h2 class="dec">Projets</h2>
     ${exBadge('projets')}
-    ${PROJECTS.map(p=>proj(p.t,p.y,p.d,p.tags,p.url)).join('')}`},
+    ${PROJECTS.map(p=>proj(p.t,p.y,p.d,p.tags,p.url,p.site)).join('')}`},
   parcours:{label:'Parcours', ip:'10.0.0.5', port:'8080', html:`
     <h2 class="dec">Trajectoire</h2>
     <p class="sub">traceroute avenir — 30 sauts max</p>
@@ -507,7 +518,7 @@ const SECTIONS = {
 };
 
 function row(p,s,n){return `<tr><td>${p}/tcp</td><td class="${s}">${s==='open'?'open':'filtered'}</td><td>${n}</td></tr>`}
-function proj(t,y,d,tags,url){return `<div class="proj"><div class="top"><h4>${t}</h4><span class="yr">${y||''}${url?`${y?' · ':''}<a href="${url}" target="_blank" rel="noopener">code ↗</a>`:''}</span></div><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
+function proj(t,y,d,tags,url,site){const ln=[site?`<a href="${site}" target="_blank" rel="noopener">site ↗</a>`:'',url?`<a href="${url}" target="_blank" rel="noopener">code ↗</a>`:''].filter(Boolean).join(' · ');return `<div class="proj"><div class="top"><h4>${t}</h4><span class="yr">${[y,ln].filter(Boolean).join(' · ')}</span></div><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
 function hop(n,t,w,d,mis){const ms=(n*3.2+Math.random()*4).toFixed(1);const meta=[w,d?`<span class="ms">${d}</span>`:''].filter(Boolean).join(' · ');return `<li><span class="hop">${String(n).padStart(2,'0')}</span><div><div class="t">${t}</div><div class="w">${meta?meta+' · ':''}${ms} ms</div>${mis?`<ul class="mis">${mis.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div></li>`}
 function copyMail(b){try{navigator.clipboard.writeText(EMAIL).then(()=>{b.textContent='copié ✓'},()=>{b.textContent='sélectionne le texte'})}catch(e){b.textContent='sélectionne le texte'}}
 
@@ -644,7 +655,7 @@ $('openTerm').onclick=openTerm;$('tclose').onclick=closeTerm;
 
 const INTENTS=[
   {k:'services',re:/service|prestation|tarif|prix|combien|offre|freelance|ind[ée]pendant|mission|devis|factur|relance|site web|automatis|rendez|rdv/,a:`En indépendant, ${PROFILE.first} propose : relances automatiques et facture électronique pour auto-entrepreneurs, sites vitrines avec prise de rendez-vous, automatisations sur mesure et informatique de petite structure (Microsoft 365, réseau, sécurité). J'ouvre le détail.`},
-  {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : une appli façon Duolingo pour apprendre la LSF, un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
+  {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : Signes, une appli mobile façon Duolingo pour apprendre la LSF (React Native, TypeScript), Loupe Web, un test gratuit de site web (accessibilité, sécurité, SEO) sur loupeweb.tech, un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
   {k:'competences',re:/comp[ée]t|skill|langage|techno|stack|sait faire|outil|niveau/,a:`Analyse terminée : configuration de parc réseau et switchs, Office 365, Proxmox, PowerShell, PHP, Python, SQL. Certifié Proxmox et Trend Micro Apex One.`},
   {k:'#cv',re:/\bcv\b|pdf|imprim|r[ée]sum[ée]/,a:`Je génère sa version CV, lisible et imprimable.`},
   {k:'parcours',re:/parcours|[ée]tud|dipl[oô]m|formation|exp[ée]rien|école|ecole/,a:`Je retrace son parcours, saut par saut.`},
@@ -714,37 +725,38 @@ addEventListener('keydown',e=>{
 /* ================== MODE RECRUTEUR (CV) ================== */
 const cvm=$('cvmode');
 function buildCV(){
-  const P=PROFILE,xp=PARCOURS.filter(h=>h.type==='xp').slice().reverse(),edu=PARCOURS.filter(h=>h.type==='edu').slice().reverse();
-  const ex=k=>EXEMPLE[k]?`<span class="ex">${k==='competences'?'niveaux à confirmer':'exemple — à remplacer'}</span>`:'';
-  const it=h=>`<div class="it"><b>${h.t}${h.ex?' <span class="ex">exemple</span>':''}</b>${(h.w||h.d)?`<span>${[h.w,h.d?pd(h):''].filter(Boolean).join(' · ')}</span>`:''}${h.missions?`<ul class="cvm">${h.missions.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`;
+  const P=PROFILE;
+  // Expérience : le poste principal (en cours) d'abord, puis le reste du plus récent au plus ancien.
+  const xp=PARCOURS.filter(h=>h.type==='xp').slice().reverse().sort((a,b)=>(b.dur?1:0)-(a.dur?1:0));
+  const edu=PARCOURS.filter(h=>h.type==='edu').slice().reverse();
+  const court=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+  const exp=h=>`<div class="it">
+      <div class="l1"><b>${h.t}</b><span class="dt">${h.d?pd(h):''}</span></div>
+      ${h.w?`<div class="org">${h.w}</div>`:''}
+      ${h.missions?`<ul>${h.missions.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`;
+  const proj=p=>`<div class="it">
+      <div class="l1"><b>${p.t}</b><span class="dt">${[p.y,p.site?court(p.site):p.url?court(p.url):''].filter(Boolean).join(' · ')}</span></div>
+      <p>${p.s||p.d}</p></div>`;
+  const diplome=h=>`<div class="ed1"><b>${h.t}</b>${h.w?`<span>${h.w}</span>`:''}</div>`;
+  const titreDe=g=>g.group.charAt(0).toUpperCase()+g.group.slice(1);
   return `<div class="sheet">
-    <div class="hd"><img src="assets/holo.webp" alt="">
-      <div><h1>${P.name}</h1><div class="hl">${P.headline}</div></div></div>
+    <div class="hd">${P.cvPhoto?`<img src="${P.cvPhoto}" alt="${P.name}">`:''}
+      <div><h1>${P.name}</h1><div class="hl">${P.cvTitle||P.headline}</div>
+        <div class="ct"><span>${P.city} · ${AGE} ans</span><a href="tel:${P.phoneIntl}">${P.phone}</a><a href="mailto:${P.email}">${P.email}</a>
+          <a href="${P.linkedin}" target="_blank" rel="noopener">linkedin.com/in/hicham-djama</a><a href="${P.github}" target="_blank" rel="noopener">${court(P.github)}</a>${P.site?`<a href="${P.site}" target="_blank" rel="noopener">${court(P.site)}</a>`:''}</div></div></div>
     <div class="bd">
       <div class="col">
-        <h3>Profil</h3>${P.summary.map(p=>`<p>${p}</p>`).join('')}
-        <p><strong>Recherche :</strong> ${P.seekingText.replace(/^Un poste/,'un poste')}</p>
-        <h3>Expérience</h3>${ex('parcours')}${xp.map(it).join('')}
-        <h3>Formation</h3>${edu.map(it).join('')}
-        <h3>Projets</h3>${ex('projets')}${PROJECTS.filter(p=>p.cv!==false).map(p=>`<div class="it"><b>${p.t}</b>${(p.y||p.url)?`<span>${[p.y,p.url?p.url.replace('https://',''):''].filter(Boolean).join(' · ')}</span>`:''}<p>${p.s||p.d}</p><div class="tg">${p.tags.map(t=>`<i>${t}</i>`).join('')}</div></div>`).join('')}
+        <h3>Profil</h3>${(P.cvSummary||P.summary).map(p=>`<p>${p}</p>`).join('')}
+        <p><strong>Recherche :</strong> un ${P.seeking} à ${P.city} / Île-de-France.</p>
+        <h3>Expérience</h3>${xp.map(exp).join('')}
+        <h3>Projets</h3>${PROJECTS.filter(p=>p.cv!==false).map(proj).join('')}
+        <h3>Formation</h3>${edu.map(diplome).join('')}
       </div>
       <div class="col">
-        <h3>Compétences</h3>${ex('competences')}
-        ${SKILLS.map(g=>`<div class="sk"><b>${g.group}</b><ul class="skl">${g.items.map(i=>`<li>${i[1]}</li>`).join('')}</ul></div>`).join('')}
-        <h3>Certifications</h3>${CERTS.map(c=>`<p><strong>${c.t}</strong><br><span style="font-size:12px;color:#7381a3">${c.d}</span></p>`).join('')}
-        <div class="noprint"><h3>Domaines</h3>${MODULES.map(m=>`<p><strong>${m[0].replace('&','&amp;')}</strong><br><span style="font-size:12px;color:#7381a3">${m[1]}</span></p>`).join('')}</div>
-        <h3>Statut</h3><p>${P.job.title} à l'<strong>${P.job.org}</strong> (${P.job.contract}) depuis ${since}<br>Ouvert aux <strong>${P.seeking}</strong> · ${P.city} / Île-de-France</p>
-        <div class="coord"><h3>Coordonnées</h3>
-          <ul>
-            <li><b>loc</b>${P.city}, France · ${AGE} ans</li>
-            <li><b>@</b><a href="mailto:${P.email}">${P.email}</a></li>
-            <li><b>tél</b><a href="tel:${P.phoneIntl}">${P.phone}</a></li>
-            <li><b>in</b><a href="${P.linkedin}" target="_blank" rel="noopener">linkedin.com/in/hicham-djama</a></li>
-            <li><b>gh</b><a href="${P.github}" target="_blank" rel="noopener">${P.github.replace('https://','')}</a></li>
-          </ul></div>
+        <h3>Compétences</h3>${SKILLS.map(g=>`<div class="sk"><b>${titreDe(g)}</b><ul>${g.items.map(i=>`<li>${i[1]}</li>`).join('')}</ul></div>`).join('')}
+        <h3>Certifications</h3>${CERTS.map(c=>`<div class="ed"><b>${c.t}</b><span>${c.d}</span></div>`).join('')}
       </div>
     </div>
-    <div class="ft"><span>${P.name} — CV</span><span>version interactive : hichamdjama.fr/interactif.html</span></div>
   </div>`;
 }
 function openCV(){closeTerm();closePanel();cvm.querySelector('.cvwrap').innerHTML=buildCV();cvm.classList.add('open');cvm.setAttribute('aria-hidden','false');cvm.scrollTop=0;if(location.hash!=='#cv')history.replaceState(null,'','#cv')}
