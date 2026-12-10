@@ -15,7 +15,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3l25 14.5v29L32 61 7 46.5v-29z' fill='%2304050a' stroke='%235ef2ff' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='22' fill='%235ef2ff' text-anchor='middle'%3EHD%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hicham DJAMA", "jobTitle": "Administrateur réseaux et systèmes", "worksFor": {"@type": "Organization", "name": "INSEI"}, "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}, "url": "https://hichamdjama.fr/", "image": "https://hichamdjama.fr/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/hicham-djama-5186291b6/", "https://github.com/Hichamovixh"], "knowsAbout": ["Administration réseau", "Switchs", "VLAN", "Microsoft 365", "Entra ID", "Exchange Online", "Proxmox", "Trend Micro Apex One", "PowerShell", "PHP", "Python", "SQL", "TypeScript", "React Native", "Node.js", "Playwright", "Développement web", "Accessibilité numérique"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certification Proxmox"}, {"@type": "EducationalOccupationalCredential", "name": "Certification Trend Micro Apex One"}]}</script>
 <link rel="canonical" href="https://hichamdjama.fr/interactif.html">
-<link rel="preload" as="image" href="assets/portail.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded.woff2" crossorigin>
 <style>
   @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2-variations"),url(assets/fonts/inter.woff2) format("woff2")}
@@ -825,7 +824,8 @@ addEventListener('hashchange',()=>{if(location.hash==='#cv')openCV('fr');else if
 /* ================== INTRO « PORTAIL » ================== */
 /* INTRO = 'portail' (rue cyberpunk → coup d'éclair → portail) ou 'samourai' (salle du supercalculateur) */
 const INTRO='portail';
-const PORT=new Image();PORT.src='assets/portail.webp';
+const PORT=new Image();
+const loadPort=()=>{if(!PORT.src)PORT.src='assets/portail.webp';return PORT};   // 2 Mo : chargé seulement si l'intro se joue
 const PF=30,PW=630,PH=1120,PC=6,FD=.12,PEND=PF*FD;           // 30 images, 0,12 s chacune
 function pFrame(c,f,x,y,w,h){f=Math.max(0,Math.min(PF-1,f));c.drawImage(PORT,(f%PC)*PW,Math.floor(f/PC)*PH,PW,PH,x,y,w,h)}
 function drawPortal(T){
@@ -1090,7 +1090,7 @@ function playIntro(){
   intro.style.display='block';intro.style.visibility='visible';sam.style.display='block';skipBtn.style.display='block';
   ist=performance.now();iraf=requestAnimationFrame(introLoop);
 }
-$('replay').onclick=()=>{closeTerm();closePanel();playIntro()};
+$('replay').onclick=()=>{closeTerm();closePanel();if(INTRO==='portail'&&!reduce)imgReady(loadPort()).then(playIntro);else playIntro()};
 skipBtn.onclick=e=>{e.stopPropagation();endIntro()};
 addEventListener('keydown',e=>{if(introOn&&e.key==='Escape')endIntro()});
 addEventListener('resize',()=>{if(introOn)isize()});
@@ -1098,7 +1098,7 @@ const imgReady=i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerro
 (()=>{const deep=location.hash.slice(1);let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
   if((deep&&(deep==='cv'||deep==='cv-en'||SECTIONS[deep]))||seen){$('loader').classList.add('gone');return endIntro()}   // lien direct ou déjà vue : on va droit au but
   skipBtn.style.display='block';
-  Promise.race([Promise.all([document.fonts.ready,document.fonts.load("40px 'Dela Gothic One'",'斬ザッ').catch(()=>{}),INTRO==='portail'?imgReady(PORT):imgReady(IMG_SPR)]),new Promise(r=>setTimeout(r,6000))])
+  Promise.race([Promise.all([document.fonts.ready,document.fonts.load("40px 'Dela Gothic One'",'斬ザッ').catch(()=>{}),INTRO==='portail'?imgReady(loadPort()):imgReady(IMG_SPR)]),new Promise(r=>setTimeout(r,6000))])
     .then(()=>{if(!introOn&&intro.style.display==='none')return;$('loader').classList.add('gone');playIntro()});
 })();
 </script>

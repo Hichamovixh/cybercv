@@ -34,7 +34,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:var(--ink2)}
 .facts b{color:var(--ink)}
 .badge{flex:1 1 260px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.badge h3{font-size:16px}
+.badge h2{font-size:16px}
 .badge ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--ink2)}
 .badge li::before{content:"✓ ";color:var(--ok);font-weight:700}
 section{padding:44px 0}
@@ -96,7 +96,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 </style>
 </head>
 <body>
-<p class="demo">Démo réalisée par Hicham Djama · entreprise fictive, aucune demande n'est envoyée · <a href="../services.html">Voir l'offre</a></p>
+<aside class="demo" aria-label="Démonstration"><p>Démo réalisée par Hicham Djama · entreprise fictive, aucune demande n'est envoyée · <a href="../services.html">Voir l'offre</a></p></aside>
 <header>
 <div class="wrap nav">
 <a class="logo" href="#"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/></svg></i><span>Ondine Plomberie<small>plomberie · chauffage · Paris</small></span></a>
@@ -114,7 +114,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 <p><a class="btn btn-p" href="#devis">Décrire mon besoin</a></p>
 </div>
 <div class="badge">
-<h3>Ce que vous recevez</h3>
+<h2>Ce que vous recevez</h2>
 <ul>
 <li>Un numéro de demande, tout de suite</li>
 <li>Un devis détaillé sous 48 h</li>
@@ -190,7 +190,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 </div>
 </div>
 <div class="badge" style="background:var(--paper)">
-<h3>Ce que l'artisan gagne</h3>
+<h2>Ce que l'artisan gagne</h2>
 <ul>
 <li>Aucune demande perdue, même reçue en plein chantier</li>
 <li>Les photos avant de se déplacer</li>

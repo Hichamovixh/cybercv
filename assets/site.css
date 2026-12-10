@@ -132,8 +132,8 @@ a.more{margin-top:auto;padding-top:6px;font-weight:600;text-decoration:none;font
 /* before / after */
 .ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
 .ba>div{border-radius:12px;padding:18px;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:10px}
-.ba h4{font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.ba .bad h4{color:#FF7A90}.ba .good h4{color:var(--green)}
+.ba h3{font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.ba .bad h3{color:#FF7A90}.ba .good h3{color:var(--green)}
 .ba ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px;display:flex;flex-direction:column;gap:6px}
 
 /* faq */
