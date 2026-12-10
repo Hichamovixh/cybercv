@@ -22,7 +22,8 @@ Aucune librairie ni build : HTML, CSS et JavaScript (Canvas) dans un seul fichie
 
 L'intro se joue une fois par visite. Un lien direct ouvre la page voulue sans passer par l'intro :
 
-- `https://hichamovixh.github.io/cybercv/interactif.html#cv` → la version CV
+- `https://hichamdjama.fr/interactif.html#cv` → la version CV
+- `https://hichamdjama.fr/interactif.html#cv-en` → la version CV en anglais (bouton « English version » dans la vue CV ; textes dans `CV_EN`, à tenir à jour avec les données françaises)
 - `interactif.html#apropos`, `#competences`, `#projets`, `#parcours`, `#services`, `#contact` → la section correspondante
 
 ## Raccourcis

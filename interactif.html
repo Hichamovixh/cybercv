@@ -311,7 +311,7 @@
 <div id="bubble" aria-hidden="true"><small>// connexion établie</small><span></span></div>
 <div class="flash" id="flash"></div>
 <button class="cvbtn" id="cvopen" title="Version CV lisible et imprimable">▤ version CV</button>
-<div id="cvmode" aria-hidden="true"><div class="cvbar"><button id="cvclose">← retour au site</button><button class="pri" id="cvprint">imprimer / enregistrer en PDF</button></div><div class="cvwrap"></div></div>
+<div id="cvmode" aria-hidden="true"><div class="cvbar"><button id="cvclose">← retour au site</button><button id="cvlang" lang="en">English version</button><button class="pri" id="cvprint">imprimer / enregistrer en PDF</button></div><div class="cvwrap"></div></div>
 <button class="replay" id="replay" title="Rejouer l'intro">↻ rejouer l'intro</button>
 <button class="skip" id="skip">passer l'intro ›</button>
 
@@ -454,12 +454,53 @@ const PARCOURS=[
              'Sites avec prise de rendez-vous, devis et relances automatisés',
              'Automatisations sur mesure (n8n, Python, PowerShell)']}];
 const EXEMPLE={competences:false, projets:false, parcours:false};
+// Version anglaise du CV (bouton EN de la vue CV, ou lien direct #cv-en).
+// À garder alignée sur les données françaises ci-dessus quand elles changent.
+const CV_EN={
+  title:'Network & Systems Administrator · Web and Mobile Developer',
+  summary:`<strong>Hybrid</strong> profile across networks, systems, cybersecurity and development: I understand an infrastructure end to end, from the switch to the cloud to the application, and make it <strong>more reliable, more secure and more automated</strong>. On the side, I am building <strong>Signes</strong>, a <strong>React Native / TypeScript</strong> mobile app for learning French Sign Language.`,
+  seeking:'a permanent position in Paris / Île-de-France.',
+  xp:[
+    {t:'Network & Systems Administrator',w:'INSEI · permanent contract',d:'Sept. 2024 → present',dur:true,
+     missions:['Network administration: switch configuration and management',
+               'End-to-end Microsoft 365 rollout: planning, configuration, administration',
+               'Automation of the IT service and request handling with scheduled PowerShell scripts',
+               'Development of internal tools']},
+    {t:'Freelance: automation, web and IT',w:'Small businesses and sole traders · alongside my job',d:'2026 → present',
+     missions:['Microsoft 365, networking and endpoint protection for small businesses',
+               'Websites with online booking, automated quotes and payment reminders',
+               'Custom automations (n8n, Python, PowerShell)']}],
+  projects:{
+    'Signes, appli pour apprendre la LSF':{t:'Signes, a French Sign Language learning app',
+      s:'Duolingo-style iOS/Android/web app: 200+ signs, mini-games, spaced repetition, themed learning paths; React Native, TypeScript, tests.'},
+    'Loupe Web':{t:'Loupe Web',
+      s:'Free 2-minute website check in a real browser: accessibility (EAA), security, legal notices, cookies, SEO, speed.'},
+    'Atelier Factures':{t:'Atelier Factures',
+      s:'Quote and invoice generator: VAT per line, deposit, signature, PDF export; data kept on the device.'},
+    'Ronde de marché':{t:'Market round-up',
+      s:'Market dashboard refreshed 4 times a day by GitHub Actions (Python collector, fallback sources, tests); alerts via n8n.'}},
+  edu:[
+    {t:'UX/UI Web Designer',w:'Bachelor level · Doranco'},
+    {t:'Web Developer',w:'Bachelor\'s degree'},
+    {t:'Networks & IT Systems',w:'French baccalauréat'}],
+  skills:[
+    {group:'Networking',items:['Network infrastructure configuration','Switches (configuration, VLANs)']},
+    {group:'Systems & cloud',items:['Microsoft 365: rollout and administration','Entra ID (users, groups, access) · Exchange Online','Proxmox VE (virtualisation)']},
+    {group:'Cybersecurity',items:['Trend Micro Apex One (endpoint protection)','User accounts and access rights management']},
+    {group:'Automation',items:['PowerShell (scheduled scripts)','Python','n8n','Git, GitHub Actions (CI/CD)']},
+    {group:'Web & mobile development',items:['TypeScript, JavaScript, Node.js, HTML / CSS','React, React Native (Expo)','PHP, SQL','Automated testing (Jest, Playwright), ESLint','UX / UI, accessibility']}],
+  certs:[
+    {t:'Proxmox',d:'Virtualisation (Proxmox VE)'},
+    {t:'Trend Micro Apex One',d:'Endpoint protection and security'}],
+  labels:{profile:'Profile',seeking:'Looking for:',experience:'Experience',projects:'Projects',education:'Education',skills:'Skills',certs:'Certifications',age:'years old'}
+};
 /* =========================================================== */
 
 const NAME=PROFILE.name, EMAIL=PROFILE.email, PHONE=PROFILE.phone, PHONE_INTL=PROFILE.phoneIntl, CITY=PROFILE.city;
 const AGE=(()=>{const n=new Date(),[y,m,d]=PROFILE.birth;let a=n.getFullYear()-y;if(n<new Date(n.getFullYear(),m,d))a--;return a})();
 const since=(()=>{const [y,m,d]=PROFILE.job.since,n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()-m)-(n.getDate()<d?1:0);const a=Math.floor(mo/12),r=mo%12;return (a?a+' an'+(a>1?'s':''):'')+(a&&r?' ':'')+(r?r+' mois':'')||'1 mois'})();
 const pd=h=>h.d+(h.dur?' · '+since:'');
+const sinceEn=(()=>{const [y,m,d]=PROFILE.job.since,n=new Date();const mo=(n.getFullYear()-y)*12+(n.getMonth()-m)-(n.getDate()<d?1:0);const a=Math.floor(mo/12),r=mo%12;return [a?a+' yr'+(a>1?'s':''):'',r?r+' mo'+(r>1?'s':''):''].filter(Boolean).join(' ')||'1 mo'})();
 const exTag='<em class="extag">exemple</em>';
 const exBadge=k=>EXEMPLE[k]?`<div class="exbadge">⚠ ${k==='competences'?'niveaux à confirmer':'contenu d\'exemple — à remplacer par tes vraies infos'}</div>`:'';
 const SECTIONS = {
@@ -700,7 +741,7 @@ tin.addEventListener('keydown',e=>{
     const [c,...a]=v.split(/\s+/);const f=CMDS[c.toLowerCase()];
     if(f)return f(...a);
     const low=v.toLowerCase();const it=INTENTS.find(x=>x.re.test(low));
-    if(it)say(it.a,()=>it.k==='#cv'?openCV():openSection(it.k));
+    if(it)say(it.a,()=>it.k==='#cv'?openCV('fr'):openSection(it.k));
     else say(`Je n'ai pas cette information dans ma mémoire. Essaie « projets », « compétences », « parcours » ou « contact ».`);
   }
   else if(e.key==='ArrowUp'){if(hi>0){hi--;tin.value=hist[hi]}e.preventDefault()}
@@ -724,46 +765,62 @@ addEventListener('keydown',e=>{
 
 /* ================== MODE RECRUTEUR (CV) ================== */
 const cvm=$('cvmode');
-function buildCV(){
-  const P=PROFILE;
+function buildCV(lang){
+  const P=PROFILE, en=lang==='en';
+  const L=en?CV_EN.labels:{profile:'Profil',seeking:'Recherche :',experience:'Expérience',projects:'Projets',education:'Formation',skills:'Compétences',certs:'Certifications',age:'ans'};
   // Expérience : le poste principal (en cours) d'abord, puis le reste du plus récent au plus ancien.
-  const xp=PARCOURS.filter(h=>h.type==='xp').slice().reverse().sort((a,b)=>(b.dur?1:0)-(a.dur?1:0));
-  const edu=PARCOURS.filter(h=>h.type==='edu').slice().reverse();
+  const xp=(en?CV_EN.xp:PARCOURS.filter(h=>h.type==='xp')).slice().reverse().sort((a,b)=>(b.dur?1:0)-(a.dur?1:0));
+  const edu=en?CV_EN.edu:PARCOURS.filter(h=>h.type==='edu').slice().reverse();
+  const projets=PROJECTS.filter(p=>p.cv!==false).map(p=>en&&CV_EN.projects[p.t]?{...p,...CV_EN.projects[p.t]}:p);
+  const groupes=en?CV_EN.skills:SKILLS.map(g=>({group:g.group.charAt(0).toUpperCase()+g.group.slice(1),items:g.items.map(i=>i[1])}));
+  const duree=h=>h.d?h.d+(h.dur?' · '+(en?sinceEn:since):''):'';
   const court=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
   const exp=h=>`<div class="it">
-      <div class="l1"><b>${h.t}</b><span class="dt">${h.d?pd(h):''}</span></div>
+      <div class="l1"><b>${h.t}</b><span class="dt">${duree(h)}</span></div>
       ${h.w?`<div class="org">${h.w}</div>`:''}
       ${h.missions?`<ul>${h.missions.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`;
   const proj=p=>`<div class="it">
       <div class="l1"><b>${p.t}</b><span class="dt">${[p.y,p.site?court(p.site):p.url?court(p.url):''].filter(Boolean).join(' · ')}</span></div>
       <p>${p.s||p.d}</p></div>`;
   const diplome=h=>`<div class="ed1"><b>${h.t}</b>${h.w?`<span>${h.w}</span>`:''}</div>`;
-  const titreDe=g=>g.group.charAt(0).toUpperCase()+g.group.slice(1);
-  return `<div class="sheet">
+  return `<div class="sheet" lang="${en?'en':'fr'}">
     <div class="hd">${P.cvPhoto?`<img src="${P.cvPhoto}" alt="${P.name}">`:''}
-      <div><h1>${P.name}</h1><div class="hl">${P.cvTitle||P.headline}</div>
-        <div class="ct"><span>${P.city} · ${AGE} ans</span><a href="tel:${P.phoneIntl}">${P.phone}</a><a href="mailto:${P.email}">${P.email}</a>
+      <div><h1>${P.name}</h1><div class="hl">${en?CV_EN.title:(P.cvTitle||P.headline)}</div>
+        <div class="ct"><span>${P.city} · ${AGE} ${L.age}</span><a href="tel:${P.phoneIntl}">${en?P.phoneIntl.replace(/^\+33(\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'+33 $1 $2 $3 $4 $5'):P.phone}</a><a href="mailto:${P.email}">${P.email}</a>
           <a href="${P.linkedin}" target="_blank" rel="noopener">linkedin.com/in/hicham-djama</a><a href="${P.github}" target="_blank" rel="noopener">${court(P.github)}</a>${P.site?`<a href="${P.site}" target="_blank" rel="noopener">${court(P.site)}</a>`:''}</div></div></div>
     <div class="bd">
       <div class="col">
-        <h3>Profil</h3>${(P.cvSummary||P.summary).map(p=>`<p>${p}</p>`).join('')}
-        <p><strong>Recherche :</strong> un ${P.seeking} à ${P.city} / Île-de-France.</p>
-        <h3>Expérience</h3>${xp.map(exp).join('')}
-        <h3>Projets</h3>${PROJECTS.filter(p=>p.cv!==false).map(proj).join('')}
-        <h3>Formation</h3>${edu.map(diplome).join('')}
+        <h3>${L.profile}</h3>${(en?[CV_EN.summary]:(P.cvSummary||P.summary)).map(p=>`<p>${p}</p>`).join('')}
+        <p><strong>${L.seeking}</strong> ${en?CV_EN.seeking:`un ${P.seeking} à ${P.city} / Île-de-France.`}</p>
+        <h3>${L.experience}</h3>${xp.map(exp).join('')}
+        <h3>${L.projects}</h3>${projets.map(proj).join('')}
+        <h3>${L.education}</h3>${edu.map(diplome).join('')}
       </div>
       <div class="col">
-        <h3>Compétences</h3>${SKILLS.map(g=>`<div class="sk"><b>${titreDe(g)}</b><ul>${g.items.map(i=>`<li>${i[1]}</li>`).join('')}</ul></div>`).join('')}
-        <h3>Certifications</h3>${CERTS.map(c=>`<div class="ed"><b>${c.t}</b><span>${c.d}</span></div>`).join('')}
+        <h3>${L.skills}</h3>${groupes.map(g=>`<div class="sk"><b>${g.group}</b><ul>${g.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}
+        <h3>${L.certs}</h3>${(en?CV_EN.certs:CERTS).map(c=>`<div class="ed"><b>${c.t}</b><span>${c.d}</span></div>`).join('')}
       </div>
     </div>
   </div>`;
 }
-function openCV(){closeTerm();closePanel();cvm.querySelector('.cvwrap').innerHTML=buildCV();cvm.classList.add('open');cvm.setAttribute('aria-hidden','false');cvm.scrollTop=0;if(location.hash!=='#cv')history.replaceState(null,'','#cv')}
-function closeCV(){cvm.classList.remove('open');cvm.setAttribute('aria-hidden','true');if(location.hash==='#cv')history.replaceState(null,'',location.pathname+location.search)}
-$('cvopen').onclick=openCV;$('cvclose').onclick=closeCV;
+let cvLang='fr';
+function openCV(lang){
+  if(lang==='en'||lang==='fr')cvLang=lang;
+  closeTerm();closePanel();
+  cvm.querySelector('.cvwrap').innerHTML=buildCV(cvLang);
+  const b=$('cvlang');b.textContent=cvLang==='en'?'version française':'English version';b.lang=cvLang==='en'?'fr':'en';
+  $('cvclose').textContent=cvLang==='en'?'← back to the site':'← retour au site';
+  $('cvprint').textContent=cvLang==='en'?'print / save as PDF':'imprimer / enregistrer en PDF';
+  document.title=cvLang==='en'?'Hicham DJAMA — CV (English)':TITRE_PAGE;
+  cvm.classList.add('open');cvm.setAttribute('aria-hidden','false');cvm.scrollTop=0;
+  const h=cvLang==='en'?'#cv-en':'#cv';if(location.hash!==h)history.replaceState(null,'',h);
+}
+function closeCV(){cvm.classList.remove('open');cvm.setAttribute('aria-hidden','true');document.title=TITRE_PAGE;if(location.hash==='#cv'||location.hash==='#cv-en')history.replaceState(null,'',location.pathname+location.search)}
+const TITRE_PAGE=document.title;
+$('cvopen').onclick=()=>openCV('fr');$('cvclose').onclick=closeCV;
+$('cvlang').onclick=()=>openCV(cvLang==='en'?'fr':'en');
 $('cvprint').onclick=()=>{try{window.print()}catch(e){}};
-addEventListener('hashchange',()=>{if(location.hash==='#cv')openCV()});
+addEventListener('hashchange',()=>{if(location.hash==='#cv')openCV('fr');else if(location.hash==='#cv-en')openCV('en')});
 
 /* ================== INTRO « PORTAIL » ================== */
 /* INTRO = 'portail' (rue cyberpunk → coup d'éclair → portail) ou 'samourai' (salle du supercalculateur) */
@@ -1021,7 +1078,7 @@ function introLoop(now){
 function endIntro(){
   cancelAnimationFrame(iraf);introOn=false;intro.style.display='none';sam.style.display='none';skipBtn.style.display='none';bub.classList.remove('on');
   document.querySelectorAll('.half').forEach(e=>e.remove());
-  const k=location.hash.slice(1);if(k==='cv')openCV();else if(SECTIONS[k]&&!current)setTimeout(()=>openSection(k),200);
+  const k=location.hash.slice(1);if(k==='cv')openCV('fr');else if(k==='cv-en')openCV('en');else if(SECTIONS[k]&&!current)setTimeout(()=>openSection(k),200);
 }
 function playIntro(){
   try{sessionStorage.setItem('introSeen','1')}catch(e){}
@@ -1039,7 +1096,7 @@ addEventListener('keydown',e=>{if(introOn&&e.key==='Escape')endIntro()});
 addEventListener('resize',()=>{if(introOn)isize()});
 const imgReady=i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r});
 (()=>{const deep=location.hash.slice(1);let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
-  if((deep&&(deep==='cv'||SECTIONS[deep]))||seen){$('loader').classList.add('gone');return endIntro()}   // lien direct ou déjà vue : on va droit au but
+  if((deep&&(deep==='cv'||deep==='cv-en'||SECTIONS[deep]))||seen){$('loader').classList.add('gone');return endIntro()}   // lien direct ou déjà vue : on va droit au but
   skipBtn.style.display='block';
   Promise.race([Promise.all([document.fonts.ready,document.fonts.load("40px 'Dela Gothic One'",'斬ザッ').catch(()=>{}),INTRO==='portail'?imgReady(PORT):imgReady(IMG_SPR)]),new Promise(r=>setTimeout(r,6000))])
     .then(()=>{if(!introOn&&intro.style.display==='none')return;$('loader').classList.add('gone');playIntro()});
