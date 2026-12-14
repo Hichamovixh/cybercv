@@ -69,6 +69,7 @@ input{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radiu
 .ok.show{display:flex}
 .ok .tick{width:56px;height:56px;border-radius:50%;background:#E3F2E8;display:flex;align-items:center;justify-content:center}
 .ok h3{font-size:26px}
+.ok h3:focus{outline:none}
 .ok p{color:var(--ink2);max-width:460px}
 .sms{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:360px;text-align:left;font-size:14.5px}
 .sms small{display:block;color:var(--ink2);font-size:12px;margin-bottom:4px}
@@ -105,7 +106,7 @@ footer{padding:24px 0 40px;font-size:13.5px;color:var(--ink2);text-align:center}
 <h1>Votre coupe, réservée en 30 secondes.</h1>
 <p>Choisissez votre prestation et votre créneau, même à minuit. Vous recevez un SMS de rappel la veille.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-p" href="#reserver">Prendre rendez-vous</a><a class="btn btn-s" href="#infos">Tarifs et horaires</a></div>
-<div class="facts"><span><b>4,8/5</b> · avis Google (exemple)</span><span><b>Mar–Sam</b> · 10 h–19 h</span><span><b>Métro</b> Voltaire</span></div>
+<div class="facts"><span><b>4,8/5</b> · avis Google (exemple)</span><span><b>Mar–Ven</b> · 10 h–19 h</span><span><b>Sam</b> · 9 h–18 h</span><span><b>Métro</b> Voltaire</span></div>
 </div>
 <div class="pic" aria-hidden="true"><span>Photo du salon</span></div>
 </div>
@@ -134,7 +135,7 @@ footer{padding:24px 0 40px;font-size:13.5px;color:var(--ink2);text-align:center}
 </div>
 <div class="ok" id="ok" aria-live="polite">
 <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2F7A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h3>C'est réservé !</h3>
+<h3 tabindex="-1">C'est réservé !</h3>
 <p id="okTxt"></p>
 <div class="sms"><small>SMS reçu la veille (exemple)</small><span id="smsTxt"></span></div>
 <p style="font-size:14px">Dans le vrai site, le rendez-vous arrive directement dans l'agenda du salon, sans appel téléphonique.</p>
@@ -200,11 +201,11 @@ $('go').onclick=()=>{
  if(s.day===null||!s.slot)return $('err').textContent='Choisissez un jour et une heure.';
  const nm=$('nm').value.trim()||'Camille';
  const v=SVC[s.svc],d=days[s.day],ds=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
- $('okTxt').textContent=`${nm}, votre ${v[0].toLowerCase()} est réservée le ${ds} à ${s.slot}. Une confirmation vient de partir par SMS.`;
+ $('okTxt').textContent=`${nm}, votre rendez-vous (${v[0].toLowerCase()}) est réservé le ${ds} à ${s.slot}. Une confirmation vient de partir par SMS.`;
  $('smsTxt').textContent=`Maison Lumière : bonjour ${nm}, rappel de votre RDV demain à ${s.slot} (${v[0].toLowerCase()}). Un empêchement ? Répondez ANNULER.`;
- $('flow').style.display='none';$('ok').classList.add('show');$('ok').querySelector('h3').focus?.();
+ $('flow').style.display='none';$('ok').classList.add('show');$('ok').querySelector('h3').focus();
 };
-$('again').onclick=()=>{s={svc:null,day:null,slot:null};$('flow').style.display='';$('ok').classList.remove('show');document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));renderSlots();recap()};
+$('again').onclick=()=>{s={svc:null,day:null,slot:null};$('flow').style.display='';$('ok').classList.remove('show');document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));renderSlots();recap();$('svc').querySelector('button').focus()};
 </script>
 </body>
 </html>
