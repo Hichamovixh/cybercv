@@ -63,6 +63,7 @@ textarea{min-height:110px;resize:vertical}
 .drop{border:2px dashed #B9C8D3;border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--bg)}
 .drop label{flex-direction:row;align-items:center;gap:10px;cursor:pointer;color:var(--acc);font-weight:600}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop label:focus-within{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .err{color:#B42318;font-size:14px;min-height:20px}
@@ -71,6 +72,7 @@ textarea{min-height:110px;resize:vertical}
 #ok{display:none;flex-direction:column;gap:18px}
 #ok.show{display:flex}
 .ticket{background:var(--soft);border:1px solid #BFE0EA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.ticket:focus{outline:none}
 .ticket .n{font:700 22px Inter,sans-serif;color:var(--acc-d)}
 .mail{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .mail .hd{background:#EEF3F6;padding:10px 14px;font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
@@ -162,7 +164,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 </div>
 
 <div id="ok" aria-live="polite">
-<div class="ticket"><span>Demande enregistrée</span><span class="n" id="num"></span><span id="okTxt"></span></div>
+<div class="ticket" tabindex="-1"><span>Demande enregistrée</span><span class="n" id="num"></span><span id="okTxt"></span></div>
 <div class="mail">
 <div class="hd"><b>Accusé de réception envoyé automatiquement</b><span id="mTo"></span><span>Objet : Votre demande de devis <span id="mNum"></span></span></div>
 <div class="bd" id="mBody"></div>
@@ -242,10 +244,10 @@ $('go').onclick=()=>{
  r.innerHTML=`<div>${esc(typ)} · ${esc(cp)}<small>${num} · à l'instant${ph?' · '+ph+' photo'+(ph>1?'s':''):''}</small></div><span class="pill p-new">${s.u===0?'Urgent · à rappeler':'Nouvelle'}</span>`;
  $('rows').prepend(r);$('cnt').textContent=$('rows').children.length+' en cours';
  $('flow').style.display='none';$('ok').classList.add('show');
- $('ok').scrollIntoView({behavior:'smooth',block:'start'});
+ $('ok').scrollIntoView({behavior:'smooth',block:'start'});$('ok').querySelector('.ticket').focus({preventScroll:true});
 };
 $('again').onclick=()=>{s={t:null,u:null};['desc','nm','ct','cp'].forEach(i=>$(i).value='');$('ph').value='';$('thumbs').innerHTML='';
- document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('ok').classList.remove('show');$('flow').style.display='flex'};
+ document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('ok').classList.remove('show');$('flow').style.display='flex';$('types').querySelector('button').focus()};
 </script>
 </body>
 </html>
