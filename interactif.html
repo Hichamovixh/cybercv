@@ -304,7 +304,7 @@
 
 <noscript><div style="max-width:720px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;color:#e4ecff;line-height:1.6">
 <h1>Hicham DJAMA</h1><p>Administrateur réseaux &amp; systèmes (INSEI, CDI) · Paris · Réseaux, cybersécurité, systèmes, développement.</p>
-<p>Compétences : configuration de parc réseau, switchs, Office 365 / Microsoft 365, Proxmox, Trend Micro Apex One, PowerShell, PHP, Python, SQL.</p>
+<p>Compétences : configuration de parc réseau, switchs, Microsoft 365, Proxmox, Trend Micro Apex One, PowerShell, PHP, Python, SQL.</p>
 <p>Profils : <a style="color:#5ef2ff" href="https://www.linkedin.com/in/hicham-djama-5186291b6/">LinkedIn</a> · <a style="color:#5ef2ff" href="https://github.com/Hichamovixh">GitHub</a></p>
 <p>Active JavaScript pour découvrir la version interactive du portfolio et ses coordonnées.</p></div></noscript>
 <!-- INTRO -->
@@ -426,20 +426,26 @@ const PROJECTS=[
    s:`Site interactif (Canvas, animation, assistant en console) + CV imprimable générés depuis les mêmes données.`,
    d:`Intro animée en cyber-samouraï, noyau neuronal 3D, assistant IA en console et <strong>version CV imprimable</strong> générée à partir des mêmes données, sans aucune librairie.`,
    tags:['JavaScript','Canvas','HTML / CSS']}];
-// Services proposés en indépendant. price : laisse '' pour afficher « tarif sur demande »
+// Services proposés en indépendant (mêmes offres que services.html). price : laisse '' pour afficher « sur devis »
 const SERVICES=[
+  {t:'Votre site réparé',for:'Commerces, artisans, cabinets',price:'',delay:'2 à 5 jours',
+   d:`On garde votre site et on corrige tout ce qui cloche : <strong>liens, boutons, numéros et formulaires</strong> qui fonctionnent, textes de modèle, fautes et horaires corrigés, affichage propre sur téléphone et HTTPS.`,
+   tags:['Site web','Correction','Mobile']},
+  {t:'Site + rendez-vous en ligne',for:'Salons, instituts, garages, auto-écoles',price:'',delay:'1 à 2 semaines',
+   d:`Un site clair et rapide qui donne envie de vous contacter, avec <strong>réservation en ligne</strong> et rappels automatiques pour réduire les rendez-vous oubliés.`,
+   tags:['Site web','Prise de rendez-vous','UX / UI']},
+  {t:'Demandes de devis centralisées',for:'Artisans, TPE',price:'',delay:'1 semaine',
+   d:`Un <strong>formulaire de devis avec photos</strong> sur votre site, toutes les demandes au même endroit et numérotées, un accusé de réception au client et la <strong>relance automatique</strong> des devis en attente.`,
+   tags:['Formulaire de devis','Relances','Suivi']},
   {t:'Payé à temps, sans y penser',for:'Auto-entrepreneurs',price:'',delay:'2 à 3 jours',
    d:`Relances <strong>automatiques</strong> des factures impayées, devis et factures <strong>personnalisés à votre image</strong>, et passage à la <strong>facture électronique</strong> sur une plateforme agréée, avant l'obligation d'émission de septembre 2027.`,
    tags:['Relances','Devis & factures','Facture électronique']},
-  {t:'Site vitrine et rendez-vous en ligne',for:'Commerces, artisans, indépendants',price:'',delay:'1 à 2 semaines',
-   d:`Un site clair et rapide qui donne envie de vous contacter, avec <strong>réservation en ligne</strong> et rappels automatiques pour réduire les rendez-vous oubliés.`,
-   tags:['Site web','Prise de rendez-vous','UX / UI']},
-  {t:'Automatisations sur mesure',for:'TPE et PME',price:'',delay:'selon le besoin',
-   d:`Les tâches répétitives qui tournent toutes seules : demandes centralisées, documents générés en un clic, justificatifs classés pour le comptable, alertes et rapports automatiques.`,
-   tags:['n8n','Python','PowerShell','API']},
-  {t:'Informatique de petite structure',for:'TPE, associations, cabinets',price:'',delay:'selon le parc',
+  {t:'Microsoft 365, réseau et Wi-Fi',for:'Petites structures',price:'',delay:'selon le parc',
    d:`Mise en place ou remise à plat de <strong>Microsoft 365</strong>, du réseau et de la <strong>protection des postes</strong>, avec une prise en main simple pour l'équipe.`,
-   tags:['Microsoft 365','Réseau','Sécurité des postes']}];
+   tags:['Microsoft 365','Réseau','Sécurité des postes']},
+  {t:'Automatisations et renfort technique',for:'TPE, PME, agences web',price:'',delay:'selon le besoin',
+   d:`Les tâches répétitives qui tournent toutes seules : demandes centralisées, documents générés en un clic, justificatifs classés pour le comptable, alertes et rapports automatiques. Les agences web peuvent aussi me confier le côté technique.`,
+   tags:['n8n','Python','PowerShell','API']}];
 // type : 'xp' (expérience) ou 'edu' (formation)
 // ex:true = ligne d'exemple, à remplacer (un petit badge l'indique) ; missions : liste affichée sous l'étape
 const PARCOURS=[
@@ -542,7 +548,7 @@ const SECTIONS = {
     <h2 class="dec">Ce que je peux réaliser pour vous</h2>
     <p class="sub">// en indépendant · prix fixe annoncé avant de commencer</p>
     <p>En plus de mon poste, je mets mes compétences au service des <strong>indépendants et des petites entreprises</strong> : moins de temps perdu, moins d'impayés, des outils qui travaillent pour vous.</p>
-    ${SERVICES.map(v=>`<div class="proj"><div class="top"><h4>${v.t}</h4><span class="yr">${v.price||'tarif sur demande'} · ${v.delay}</span></div><p class="sub" style="margin:4px 0 8px">${v.for}</p><p>${v.d}</p><div class="tags">${v.tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')}
+    ${SERVICES.map(v=>`<div class="proj"><div class="top"><h4>${v.t}</h4><span class="yr">${v.price||'sur devis'} · ${v.delay}</span></div><p class="sub" style="margin:4px 0 8px">${v.for}</p><p>${v.d}</p><div class="tags">${v.tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')}
     <h3>// comment ça se passe</h3>
     <ol class="trace">${hop(1,'Un échange de 15 minutes','gratuit, par téléphone ou en visio','')}${hop(2,'Une proposition claire','ce que je fais, le délai, un prix fixe','')}${hop(3,'Mise en place et prise en main','vous restez maître de vos outils','')}</ol>
     <div class="contact">${PROFILE.booking?`<a href="${PROFILE.booking}" target="_blank" rel="noopener"><div><small>rendez-vous</small>réserver un échange de 15 min</div><span>↗</span></a>`:''}<a href="mailto:${EMAIL}?subject=Demande%20de%20prestation"><div><small>email</small>décrire mon besoin à ${EMAIL}</div><span>✉</span></a></div>`},
@@ -698,9 +704,9 @@ function closeTerm(){term.classList.remove('open');term.setAttribute('aria-hidde
 $('openTerm').onclick=openTerm;$('tclose').onclick=closeTerm;
 
 const INTENTS=[
-  {k:'services',re:/service|prestation|tarif|prix|combien|offre|freelance|ind[ée]pendant|mission|devis|factur|relance|site web|automatis|rendez|rdv/,a:`En indépendant, ${PROFILE.first} propose : relances automatiques et facture électronique pour auto-entrepreneurs, sites vitrines avec prise de rendez-vous, automatisations sur mesure et informatique de petite structure (Microsoft 365, réseau, sécurité). J'ouvre le détail.`},
+  {k:'services',re:/service|prestation|tarif|prix|combien|offre|freelance|ind[ée]pendant|mission|devis|factur|relance|site web|automatis|rendez|rdv/,a:`En indépendant, ${PROFILE.first} propose : réparation de sites, sites avec prise de rendez-vous en ligne, demandes de devis centralisées, relances automatiques et facture électronique pour auto-entrepreneurs, Microsoft 365 et réseau pour les petites structures, automatisations et renfort technique. J'ouvre le détail.`},
   {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : Signes, une appli mobile façon Duolingo pour apprendre la LSF (React Native, TypeScript), Loupe Web, un test gratuit de site web (accessibilité, sécurité, SEO) sur loupeweb.tech, un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
-  {k:'competences',re:/comp[ée]t|skill|langage|techno|stack|sait faire|outil|niveau/,a:`Analyse terminée : configuration de parc réseau et switchs, Office 365, Proxmox, PowerShell, PHP, Python, SQL. Certifié Proxmox et Trend Micro Apex One.`},
+  {k:'competences',re:/comp[ée]t|skill|langage|techno|stack|sait faire|outil|niveau/,a:`Analyse terminée : configuration de parc réseau et switchs, Microsoft 365 (Entra ID, Exchange Online), Proxmox, PowerShell, Python, n8n, TypeScript, React Native, PHP, SQL. Certifié Proxmox et Trend Micro Apex One.`},
   {k:'#cv',re:/\bcv\b|pdf|imprim|r[ée]sum[ée]/,a:`Je génère sa version CV, lisible et imprimable.`},
   {k:'parcours',re:/parcours|[ée]tud|dipl[oô]m|formation|exp[ée]rien|école|ecole/,a:`Je retrace son parcours, saut par saut.`},
   {k:'contact',re:/contact|mail|joindre|recrut|embauch|stage|alternance|dispo|linkedin/,a:`Excellente idée. Voici comment ouvrir une connexion avec lui.`},
