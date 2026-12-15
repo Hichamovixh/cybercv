@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#04050a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hicham DJAMA — Réseaux · Cybersécurité · Systèmes · Dev">
-<meta property="og:description" content="Portfolio interactif : entre dans mon monde. Version CV imprimable incluse.">
+<meta property="og:description" content="Portfolio interactif : entrez dans mon monde. Version CV imprimable incluse.">
 <meta property="og:url" content="https://hichamdjama.fr/interactif.html">
 <meta property="og:image" content="https://hichamdjama.fr/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -136,7 +136,7 @@
   .idcard{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:end;margin-bottom:24px;border-bottom:1px solid rgba(94,242,255,.2);position:relative}
   .idcard::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet),transparent)}
   .idph{position:relative;height:188px;display:flex;align-items:flex-end}
-  .idph img{width:150px;display:block;filter:drop-shadow(0 0 18px rgba(94,242,255,.35));animation:holo 4s infinite steps(1)}
+  .idph img{width:150px;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(94,242,255,.35));animation:holo 4s infinite steps(1)}
   .idph::before{content:"";position:absolute;inset:auto 10px 0;height:30px;background:radial-gradient(ellipse at center bottom,rgba(94,242,255,.45),transparent 70%)}
   @keyframes holo{0%,90%,100%{opacity:1;transform:none}91%{opacity:.6;transform:translateX(3px)}93%{opacity:1;transform:translateX(-2px)}95%{opacity:.8;transform:none}}
   .idcard > div:last-child{padding-bottom:18px}
@@ -307,7 +307,7 @@
 <h1>Hicham DJAMA</h1><p>Administrateur réseaux &amp; systèmes (INSEI, CDI) · Paris · Réseaux, cybersécurité, systèmes, développement.</p>
 <p>Compétences : configuration de parc réseau, switchs, Microsoft 365, Proxmox, Trend Micro Apex One, PowerShell, PHP, Python, SQL.</p>
 <p>Profils : <a style="color:#5ef2ff" href="https://www.linkedin.com/in/hicham-djama-5186291b6/">LinkedIn</a> · <a style="color:#5ef2ff" href="https://github.com/Hichamovixh">GitHub</a></p>
-<p>Active JavaScript pour découvrir la version interactive du portfolio et ses coordonnées.</p></div></noscript>
+<p>Activez JavaScript pour découvrir la version interactive du portfolio et ses coordonnées.</p></div></noscript>
 <!-- INTRO -->
 <div id="intro" aria-hidden="true"><canvas id="ic"></canvas><div id="loader"><div class="lt">INITIALISATION<span>…</span></div><div class="lb"><i></i></div><small>chargement de l'intro</small></div></div>
 <canvas id="sam" aria-hidden="true"></canvas>
@@ -343,7 +343,7 @@
   <p>Réseaux <span>·</span> cybersécurité <span>·</span> systèmes <span>·</span> code</p>
 </div>
 
-<div class="hint" id="hint">Sélectionne un nœud (<kbd>1</kbd>–<kbd>6</kbd>), ou parle à mon <button id="openTerm">IA</button> (<kbd>²</kbd>)</div>
+<div class="hint" id="hint">Sélectionnez un nœud (<kbd>1</kbd>–<kbd>6</kbd>), ou parlez à mon <button id="openTerm">IA</button> (<kbd>²</kbd>)</div>
 </main>
 
 <aside class="panel" id="panel" aria-hidden="true">
@@ -356,9 +356,9 @@
 </aside>
 
 <div class="term" id="term" aria-hidden="true">
-  <div class="tbar"><i class="orb"></i><span><b>ASSISTANT.IA</b> — pose une question ou tape <b>help</b></span><button id="tclose">fermer ✕</button></div>
+  <div class="tbar"><i class="orb"></i><span><b>ASSISTANT.IA</b> — posez une question ou tapez <b>help</b></span><button id="tclose">fermer ✕</button></div>
   <div class="tout" id="tout"></div>
-  <div class="tin"><label for="tinput">›</label><input id="tinput" autocomplete="off" spellcheck="false" placeholder="ex. « montre-moi tes projets »" aria-label="Message"></div>
+  <div class="tin"><label for="tinput">›</label><input id="tinput" autocomplete="off" spellcheck="false" placeholder="ex. « montrez-moi vos projets »" aria-label="Message"></div>
 </div>
 
 <script>
@@ -378,13 +378,13 @@ const PROFILE={
   summary:[
     `Je suis un profil <strong>hybride</strong> : réseaux, systèmes, cybersécurité et développement. Ce qui me plaît, c'est de comprendre une infrastructure de bout en bout, du câble jusqu'au cloud, du paquet réseau jusqu'à l'application qui tourne dessus, puis de la rendre <strong>plus fiable, plus sûre et plus automatisée</strong>.`,
     `Depuis septembre 2024, je suis <strong>administrateur réseaux et systèmes à l'INSEI</strong>. J'y gère une grande partie du <strong>réseau et des switchs</strong>, j'ai piloté de A à Z le <strong>déploiement de Microsoft 365</strong> (planification, configuration, administration), et j'automatise le service avec des <strong>scripts PowerShell planifiés</strong> qui traitent les demandes. Fort de ma licence de développeur web, je m'occupe aussi de tout le côté développement.`,
-    `En parallèle, je développe <strong>Signes</strong>, une application mobile (iOS, Android, web) pour apprendre la <strong>Langue des Signes Française</strong> en jouant, en <strong>React Native et TypeScript</strong>, et j'accompagne en <strong>indépendant</strong> des TPE et des indépendants : Microsoft 365, réseau, sites et automatisations.`],
+    `En parallèle, je développe <strong>Signes</strong>, une application mobile (iOS, Android, web) pour apprendre la <strong>langue des signes française</strong> en jouant, en <strong>React Native et TypeScript</strong>, et j'accompagne en <strong>indépendant</strong> des TPE et des indépendants : Microsoft 365, réseau, sites et automatisations.`],
   cvTitle:'Administrateur réseaux & systèmes · Développeur web et mobile',   // titre affiché sous le nom, dans le CV
   cvPhoto:'',                                   // photo du CV (ex. 'assets/photo-cv.jpg', format portrait) — vide = pas de photo
   site:'https://hichamdjama.fr',
   // Profil court de la version CV imprimable (une page A4) : les missions détaillées sont déjà dans « Expérience ».
   cvSummary:[
-    `Profil <strong>hybride</strong> réseaux, systèmes, cybersécurité et développement : je comprends une infrastructure de bout en bout, du switch au cloud jusqu'à l'application, et je la rends <strong>plus fiable, plus sûre et plus automatisée</strong>. En parallèle, je développe <strong>Signes</strong>, une appli mobile en <strong>React Native / TypeScript</strong> pour apprendre la Langue des Signes Française.`],
+    `Profil <strong>hybride</strong> réseaux, systèmes, cybersécurité et développement : je comprends une infrastructure de bout en bout, du switch au cloud jusqu'à l'application, et je la rends <strong>plus fiable, plus sûre et plus automatisée</strong>. En parallèle, je développe <strong>Signes</strong>, une appli mobile en <strong>React Native / TypeScript</strong> pour apprendre la langue des signes française.`],
   seekingText:`Un poste en <strong>CDI</strong> à <strong>Paris / Île-de-France</strong>, dans une équipe où je peux faire le lien entre l'infrastructure, la sécurité et le code, et continuer à monter en compétences sur des projets concrets.`
 };
 const MODULES=[
@@ -405,7 +405,7 @@ const CERTS=[
 const PROJECTS=[
   {t:'Signes, appli pour apprendre la LSF',y:'2026',
    s:`Appli mobile iOS/Android/web façon Duolingo : 200+ signes, mini-jeux, révisions espacées, parcours thématiques ; React Native, TypeScript, tests.`,
-   d:`Application mobile (<strong>iOS, Android et web</strong>) pour apprendre la <strong>Langue des Signes Française</strong> en jouant : plus de 200 signes, mini-jeux générés automatiquement, XP, série et cœurs, <strong>révisions espacées</strong> (méthode des boîtes), alphabet et épellation, parcours thématiques (famille, santé…) avec examens, et rappels quotidiens. Chaque vidéo passe par une <strong>chaîne d'import</strong> qui trace sa licence et son auteur et exige une vérification humaine avant d'être montrée. Prochaine étape : la <strong>reconnaissance des signes par la caméra</strong>, en local dans le navigateur (MediaPipe, TensorFlow.js).`,
+   d:`Application mobile (<strong>iOS, Android et web</strong>) pour apprendre la <strong>langue des signes française</strong> en jouant : plus de 200 signes, mini-jeux générés automatiquement, XP, série et cœurs, <strong>révisions espacées</strong> (méthode des boîtes), alphabet et épellation, parcours thématiques (famille, santé…) avec examens, et rappels quotidiens. Chaque vidéo passe par une <strong>chaîne d'import</strong> qui trace sa licence et son auteur et exige une vérification humaine avant d'être montrée. Prochaine étape : la <strong>reconnaissance des signes par la caméra</strong>, en local dans le navigateur (MediaPipe, TensorFlow.js).`,
    tags:['React Native','Expo','TypeScript','Jest','Accessibilité']},
   {t:'Loupe Web',y:'2026',site:'https://loupeweb.tech/',
    s:`Test gratuit de site web en 2 minutes dans un vrai navigateur : accessibilité (EAA), sécurité, mentions légales, cookies, SEO, rapidité.`,
@@ -425,7 +425,7 @@ const PROJECTS=[
    tags:['JavaScript','JSON','Automatisation IA','Veille']},
   {t:'Ce portfolio',y:'2026',url:'https://github.com/Hichamovixh/cybercv',cv:false,
    s:`Site interactif (Canvas, animation, assistant en console) + CV imprimable générés depuis les mêmes données.`,
-   d:`Intro animée en cyber-samouraï, noyau neuronal 3D, assistant IA en console et <strong>version CV imprimable</strong> générée à partir des mêmes données, sans aucune librairie.`,
+   d:`Intro animée en cyber-samouraï, noyau neuronal 3D, assistant IA en console et <strong>version CV imprimable</strong> générée à partir des mêmes données, sans aucune bibliothèque.`,
    tags:['JavaScript','Canvas','HTML / CSS']}];
 // Services proposés en indépendant (mêmes offres que services.html). price : laisse '' pour afficher « sur devis »
 const SERVICES=[
@@ -515,7 +515,7 @@ const exBadge=k=>EXEMPLE[k]?`<div class="exbadge">⚠ ${k==='competences'?'nivea
 const SECTIONS = {
   apropos:{label:'À propos', ip:'10.0.0.2', port:'80', html:`
     <div class="idcard">
-      <div class="idph"><img src="assets/holo.webp" alt="Hicham DJAMA"></div>
+      <div class="idph"><img src="assets/holo.webp" width="480" height="600" decoding="async" alt="Portrait de Hicham Djama"></div>
       <div>
         <p class="sub">// ID · ${AGE} ans · ${CITY}, France</p>
         <h2 class="dec">Bonjour, moi c'est ${PROFILE.first}.</h2>
@@ -555,7 +555,7 @@ const SECTIONS = {
     <div class="contact">${PROFILE.booking?`<a href="${PROFILE.booking}" target="_blank" rel="noopener"><div><small>rendez-vous</small>réserver un échange de 15 min</div><span>↗</span></a>`:''}<a href="mailto:${EMAIL}?subject=Demande%20de%20prestation"><div><small>email</small>décrire mon besoin à ${EMAIL}</div><span>✉</span></a></div>`},
   contact:{label:'Contact', ip:'10.0.0.6', port:'25', html:`
     <h2 class="dec">Établir une connexion</h2>
-    <p>SYN envoyé. Il ne manque que ton ACK. Je réponds en général sous 24 h.</p>
+    <p>SYN envoyé. Il ne manque que votre ACK. Je réponds en général sous 24 h.</p>
     <div class="contact">
       <div class="row"><div><small>email</small>${EMAIL}</div><button class="btn" onclick="copyMail(this)">copier</button></div>
       ${PROFILE.booking?`<a href="${PROFILE.booking}" target="_blank" rel="noopener"><div><small>rendez-vous</small>réserver un échange de 15 min</div><span>↗</span></a>`:''}
@@ -570,7 +570,7 @@ const SECTIONS = {
 function row(p,s,n){return `<tr><td>${p}/tcp</td><td class="${s}">${s==='open'?'open':'filtered'}</td><td>${n}</td></tr>`}
 function proj(t,y,d,tags,url,site){const ln=[site?`<a href="${site}" target="_blank" rel="noopener">site ↗</a>`:'',url?`<a href="${url}" target="_blank" rel="noopener">code ↗</a>`:''].filter(Boolean).join(' · ');return `<div class="proj"><div class="top"><h4>${t}</h4><span class="yr">${[y,ln].filter(Boolean).join(' · ')}</span></div><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
 function hop(n,t,w,d,mis){const ms=(n*3.2+Math.random()*4).toFixed(1);const meta=[w,d?`<span class="ms">${d}</span>`:''].filter(Boolean).join(' · ');return `<li><span class="hop">${String(n).padStart(2,'0')}</span><div><div class="t">${t}</div><div class="w">${meta?meta+' · ':''}${ms} ms</div>${mis?`<ul class="mis">${mis.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div></li>`}
-function copyMail(b){try{navigator.clipboard.writeText(EMAIL).then(()=>{b.textContent='copié ✓'},()=>{b.textContent='sélectionne le texte'})}catch(e){b.textContent='sélectionne le texte'}}
+function copyMail(b){try{navigator.clipboard.writeText(EMAIL).then(()=>{b.textContent='copié ✓'},()=>{b.textContent='sélectionnez le texte'})}catch(e){b.textContent='sélectionnez le texte'}}
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const keys = Object.keys(SECTIONS);
@@ -700,7 +700,7 @@ function say(text,then){ // AI typing effect
     if(i<text.length)setTimeout(step,reduce?0:14);else{typing=false;then&&then()}};step();
 }
 function openTerm(){term.classList.add('open');term.setAttribute('aria-hidden','false');setTimeout(()=>tin.focus(),200);
-  if(!tout.dataset.init){tout.dataset.init=1;say(`Bonjour, je suis l'assistant de ${NAME}. Demande-moi ses projets, ses compétences, son parcours ou comment le contacter. Les commandes classiques marchent aussi : tape help.`)}}
+  if(!tout.dataset.init){tout.dataset.init=1;say(`Bonjour, je suis l'assistant de ${NAME}. Demandez-moi ses projets, ses compétences, son parcours ou comment le contacter. Les commandes classiques marchent aussi : tapez help.`)}}
 function closeTerm(){term.classList.remove('open');term.setAttribute('aria-hidden','true');tin.blur()}
 $('openTerm').onclick=openTerm;$('tclose').onclick=closeTerm;
 
@@ -711,12 +711,12 @@ const INTENTS=[
   {k:'#cv',re:/\bcv\b|pdf|imprim|r[ée]sum[ée]/,a:`Je génère sa version CV, lisible et imprimable.`},
   {k:'parcours',re:/parcours|[ée]tud|dipl[oô]m|formation|exp[ée]rien|école|ecole/,a:`Je retrace son parcours, saut par saut.`},
   {k:'contact',re:/contact|mail|joindre|recrut|embauch|stage|alternance|dispo|linkedin/,a:`Excellente idée. Voici comment ouvrir une connexion avec lui.`},
-  {k:'apropos',re:/qui|pr[ée]sent|toi|lui|about|propos|bonjour|salut|hello/,a:`${NAME}, ${AGE} ans, basé à ${CITY} : administrateur réseaux et systèmes à l'INSEI depuis septembre 2024, profil hybride réseaux, cybersécurité, systèmes et développement, ouvert aux opportunités en CDI. Voici sa présentation.`}
+  {k:'apropos',re:/qui|pr[ée]sent|toi|vous|lui|about|propos|bonjour|salut|hello/,a:`${NAME}, ${AGE} ans, basé à ${CITY} : administrateur réseaux et systèmes à l'INSEI depuis septembre 2024, profil hybride réseaux, cybersécurité, systèmes et développement, ouvert aux opportunités en CDI. Voici sa présentation.`}
 ];
 const alias={about:'apropos',skills:'competences',projects:'projets',offres:'services',prestations:'services'};
 const resolve=a=>{a=(a||'').toLowerCase();return SECTIONS[a]?a:alias[a]};
 const CMDS={
-  help:()=>out(`<span class="m">Tu peux m'écrire en langage naturel, ou utiliser :</span>
+  help:()=>out(`<span class="m">Vous pouvez m'écrire en langage naturel, ou utiliser :</span>
 <span class="c">ls</span>               liste les nœuds
 <span class="c">open</span> &lt;nœud&gt;      ouvre une section
 <span class="c">ping</span> &lt;nœud&gt;      teste un nœud
@@ -742,7 +742,7 @@ const CMDS={
     out(`PING ${k} (${s.ip}) 56 octets.`);let i=0;const iv=setInterval(()=>{spawn(C,n,'#ff3dbb',.04);out(`64 octets de ${s.ip}: seq=${i+1} ttl=64 temps=${(4+Math.random()*18).toFixed(1)} ms`);if(++i>=4){clearInterval(iv);out('<span class="p">--- 0 % de perte ---</span>')}},420)},
   intro:()=>{closeTerm();closePanel();playIntro(true)},
   clear:()=>{tout.innerHTML=''},exit:()=>closeTerm(),
-  sudo:(...a)=>{const t=a.join(' ').toLowerCase();if(/hire|recrut|embauch/.test(t)){say(`[sudo] Accès accordé. Excellente décision. Ouverture du canal de contact…`,()=>{for(let i=0;i<24;i++)setTimeout(()=>{const n=nodes[i%nodes.length];spawn(C,n,i%2?'#ff3dbb':'#5ef2ff',.03)},i*40);setTimeout(()=>openSection('contact'),700)})}else say(`Accès refusé. Essaie plutôt : sudo hire hicham`)},
+  sudo:(...a)=>{const t=a.join(' ').toLowerCase();if(/hire|recrut|embauch/.test(t)){say(`[sudo] Accès accordé. Excellente décision. Ouverture du canal de contact…`,()=>{for(let i=0;i<24;i++)setTimeout(()=>{const n=nodes[i%nodes.length];spawn(C,n,i%2?'#ff3dbb':'#5ef2ff',.03)},i*40);setTimeout(()=>openSection('contact'),700)})}else say(`Accès refusé. Essayez plutôt : sudo hire hicham`)},
   history:()=>out(hist.map((h,i)=>`  ${i+1}  ${esc(h)}`).join('\n'))
 };
 tin.addEventListener('keydown',e=>{
@@ -752,7 +752,7 @@ tin.addEventListener('keydown',e=>{
     if(f)return f(...a);
     const low=v.toLowerCase();const it=INTENTS.find(x=>x.re.test(low));
     if(it)say(it.a,()=>it.k==='#cv'?openCV('fr'):openSection(it.k));
-    else say(`Je n'ai pas cette information dans ma mémoire. Essaie « projets », « compétences », « parcours » ou « contact ».`);
+    else say(`Je n'ai pas cette information dans ma mémoire. Essayez « projets », « compétences », « parcours » ou « contact ».`);
   }
   else if(e.key==='ArrowUp'){if(hi>0){hi--;tin.value=hist[hi]}e.preventDefault()}
   else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;tin.value=hist[hi]}else{hi=hist.length;tin.value=''}e.preventDefault()}
