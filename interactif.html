@@ -58,10 +58,10 @@
   #bubble span{font-family:var(--disp);font-weight:800;font-size:clamp(22px,3.6vw,46px);letter-spacing:-.01em;line-height:1.02;display:inline-block;min-height:1em;
            background:linear-gradient(180deg,#fff 30%,#a9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(94,242,255,.45))}
   #bubble span::after{content:"_";font-weight:400;color:var(--cyan);-webkit-text-fill-color:var(--cyan);animation:blink 1s steps(1) infinite;margin-left:2px}
-  .replay{position:fixed;left:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(8,11,22,.6);border:1px solid var(--line);padding:6px 10px;border-radius:6px;cursor:pointer}
+  .replay{position:fixed;left:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(8,11,22,.6);border:1px solid var(--line);padding:6px 12px;min-height:44px;border-radius:6px;cursor:pointer}
   .replay:hover{color:var(--cyan);border-color:var(--cyan)}
   @media (max-width:700px){.replay{left:auto;right:26px;top:22px;bottom:auto}}
-  .skip{position:fixed;right:22px;bottom:20px;z-index:106;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:6px;cursor:pointer}
+  .skip{position:fixed;right:22px;bottom:20px;z-index:106;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);padding:7px 12px;min-height:44px;border-radius:6px;cursor:pointer}
   .skip:hover{color:#fff;border-color:#fff}
 
   /* ============ HUD ============ */
@@ -79,7 +79,8 @@
   @keyframes meter{from{transform:scaleX(.55)}to{transform:scaleX(.98)}}
   .hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--muted);z-index:7;text-align:center;white-space:nowrap}
   .hint kbd{border:1px solid var(--line);background:var(--bg2);padding:1px 6px;border-radius:4px;color:var(--text)}
-  .hint button{all:unset;cursor:pointer;color:var(--cyan);border-bottom:1px dashed var(--cyan)}
+  .hint button{all:unset;position:relative;cursor:pointer;color:var(--cyan);border-bottom:1px dashed var(--cyan)}
+  .hint button::after{content:"";position:absolute;inset:-15px -16px}   /* zone tactile de 44 px sans changer l'affichage */
   .hint button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
 
   /* ============ CORE ============ */
@@ -225,7 +226,7 @@
   .tin input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--cyan)}
 
   /* ============ MODE RECRUTEUR / CV ============ */
-  .cvbtn{position:fixed;right:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:#04050a;background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;padding:7px 12px;border-radius:6px;cursor:pointer;font-weight:700;box-shadow:0 0 24px rgba(94,242,255,.25)}
+  .cvbtn{position:fixed;right:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:#04050a;background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;padding:7px 14px;min-height:44px;border-radius:6px;cursor:pointer;font-weight:700;box-shadow:0 0 24px rgba(94,242,255,.25)}
   .cvbtn:hover{filter:brightness(1.15)}
   @media (max-width:700px){.cvbtn{right:auto;left:26px;top:22px;bottom:auto}.hud .info{display:none}}
   #cvmode{position:fixed;inset:0;z-index:60;background:rgba(3,4,10,.86);backdrop-filter:blur(10px);overflow:auto;display:none;padding:70px 16px 40px}
