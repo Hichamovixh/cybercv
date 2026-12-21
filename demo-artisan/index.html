@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ondine Plomberie — Plombier chauffagiste (démo)</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Démo d'un site d'artisan plombier fictif avec demande de devis et photos, accusé de réception et relance automatique. Aucune demande n'est envoyée.">
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter.woff2) format("woff2-variations"),url(../assets/fonts/inter.woff2) format("woff2")}
 :root{--bg:#F5F8FA;--paper:#fff;--ink:#14232E;--ink2:#4B5D6B;--line:#DCE5EC;--acc:#0B6E8A;--acc-d:#08566C;--soft:#E3F1F5;--warn:#B4541A;--ok:#227A4B}
@@ -20,7 +21,7 @@ a{color:var(--acc)}
 .demo a{color:#8FE3F7;font-weight:600}
 header{background:var(--paper);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding:8px 0}
-.logo{font:700 20px Inter,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font:700 20px Inter,sans-serif;color:var(--ink);text-decoration:none;display:flex;min-height:44px;align-items:center;gap:10px}
 .logo i{width:34px;height:34px;border-radius:10px;background:var(--acc);display:inline-flex;align-items:center;justify-content:center}
 .logo small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center}
@@ -34,7 +35,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:var(--ink2)}
 .facts b{color:var(--ink)}
 .badge{flex:1 1 260px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.badge h3{font-size:16px}
+.badge h2{font-size:16px}
 .badge ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--ink2)}
 .badge li::before{content:"✓ ";color:var(--ok);font-weight:700}
 section{padding:44px 0}
@@ -63,6 +64,7 @@ textarea{min-height:110px;resize:vertical}
 .drop{border:2px dashed #B9C8D3;border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--bg)}
 .drop label{flex-direction:row;align-items:center;gap:10px;cursor:pointer;color:var(--acc);font-weight:600}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop label:focus-within{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .err{color:#B42318;font-size:14px;min-height:20px}
@@ -71,6 +73,7 @@ textarea{min-height:110px;resize:vertical}
 #ok{display:none;flex-direction:column;gap:18px}
 #ok.show{display:flex}
 .ticket{background:var(--soft);border:1px solid #BFE0EA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.ticket:focus{outline:none}
 .ticket .n{font:700 22px Inter,sans-serif;color:var(--acc-d)}
 .mail{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .mail .hd{background:#EEF3F6;padding:10px 14px;font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
@@ -96,7 +99,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 </style>
 </head>
 <body>
-<p class="demo">Démo réalisée par Hicham Djama · entreprise fictive, aucune demande n'est envoyée · <a href="../services.html">Voir l'offre</a></p>
+<aside class="demo" aria-label="Démonstration"><p>Démo réalisée par Hicham Djama · entreprise fictive, aucune demande n'est envoyée · <a href="../services.html">Voir l'offre</a></p></aside>
 <header>
 <div class="wrap nav">
 <a class="logo" href="#"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/></svg></i><span>Ondine Plomberie<small>plomberie · chauffage · Paris</small></span></a>
@@ -114,7 +117,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 <p><a class="btn btn-p" href="#devis">Décrire mon besoin</a></p>
 </div>
 <div class="badge">
-<h3>Ce que vous recevez</h3>
+<h2>Ce que vous recevez</h2>
 <ul>
 <li>Un numéro de demande, tout de suite</li>
 <li>Un devis détaillé sous 48 h</li>
@@ -162,7 +165,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 </div>
 
 <div id="ok" aria-live="polite">
-<div class="ticket"><span>Demande enregistrée</span><span class="n" id="num"></span><span id="okTxt"></span></div>
+<div class="ticket" tabindex="-1"><span>Demande enregistrée</span><span class="n" id="num"></span><span id="okTxt"></span></div>
 <div class="mail">
 <div class="hd"><b>Accusé de réception envoyé automatiquement</b><span id="mTo"></span><span>Objet : Votre demande de devis <span id="mNum"></span></span></div>
 <div class="bd" id="mBody"></div>
@@ -190,7 +193,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink2);border-top:1px sol
 </div>
 </div>
 <div class="badge" style="background:var(--paper)">
-<h3>Ce que l'artisan gagne</h3>
+<h2>Ce que l'artisan gagne</h2>
 <ul>
 <li>Aucune demande perdue, même reçue en plein chantier</li>
 <li>Les photos avant de se déplacer</li>
@@ -242,10 +245,10 @@ $('go').onclick=()=>{
  r.innerHTML=`<div>${esc(typ)} · ${esc(cp)}<small>${num} · à l'instant${ph?' · '+ph+' photo'+(ph>1?'s':''):''}</small></div><span class="pill p-new">${s.u===0?'Urgent · à rappeler':'Nouvelle'}</span>`;
  $('rows').prepend(r);$('cnt').textContent=$('rows').children.length+' en cours';
  $('flow').style.display='none';$('ok').classList.add('show');
- $('ok').scrollIntoView({behavior:'smooth',block:'start'});
+ $('ok').scrollIntoView({behavior:'smooth',block:'start'});$('ok').querySelector('.ticket').focus({preventScroll:true});
 };
 $('again').onclick=()=>{s={t:null,u:null};['desc','nm','ct','cp'].forEach(i=>$(i).value='');$('ph').value='';$('thumbs').innerHTML='';
- document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('ok').classList.remove('show');$('flow').style.display='flex'};
+ document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('ok').classList.remove('show');$('flow').style.display='flex';$('types').querySelector('button').focus()};
 </script>
 </body>
 </html>

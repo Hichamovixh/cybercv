@@ -12,6 +12,7 @@ Site statique publié par GitHub Pages depuis la branche `main` : https://hicham
 ## Pas de build
 
 HTML, CSS et JavaScript dans chaque fichier, sans bibliothèque ni dépendance. Ne pas ajouter de framework, de CDN ni de traceur. Pour vérifier : ouvrir la page dans un navigateur (ou Playwright), en largeur mobile et bureau.
+Contrôle automatique (liens, ancres, JSON-LD, balises, sitemap, démos en noindex) : `python3 .github/verifier.py`, lancé aussi par GitHub Actions sur chaque pull request.
 
 ## Données qui comptent
 

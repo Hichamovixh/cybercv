@@ -8,14 +8,13 @@
 <meta name="theme-color" content="#04050a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hicham DJAMA — Réseaux · Cybersécurité · Systèmes · Dev">
-<meta property="og:description" content="Portfolio interactif : entre dans mon monde. Version CV imprimable incluse.">
+<meta property="og:description" content="Portfolio interactif : entrez dans mon monde. Version CV imprimable incluse.">
 <meta property="og:url" content="https://hichamdjama.fr/interactif.html">
 <meta property="og:image" content="https://hichamdjama.fr/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3l25 14.5v29L32 61 7 46.5v-29z' fill='%2304050a' stroke='%235ef2ff' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='22' fill='%235ef2ff' text-anchor='middle'%3EHD%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hicham DJAMA", "jobTitle": "Administrateur réseaux et systèmes", "worksFor": {"@type": "Organization", "name": "INSEI"}, "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}, "url": "https://hichamdjama.fr/", "image": "https://hichamdjama.fr/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/hicham-djama-5186291b6/", "https://github.com/Hichamovixh"], "knowsAbout": ["Administration réseau", "Switchs", "VLAN", "Microsoft 365", "Entra ID", "Exchange Online", "Proxmox", "Trend Micro Apex One", "PowerShell", "PHP", "Python", "SQL", "TypeScript", "React Native", "Node.js", "Playwright", "Développement web", "Accessibilité numérique"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certification Proxmox"}, {"@type": "EducationalOccupationalCredential", "name": "Certification Trend Micro Apex One"}]}</script>
 <link rel="canonical" href="https://hichamdjama.fr/interactif.html">
-<link rel="preload" as="image" href="assets/portail.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded.woff2" crossorigin>
 <style>
   @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2-variations"),url(assets/fonts/inter.woff2) format("woff2")}
@@ -59,10 +58,10 @@
   #bubble span{font-family:var(--disp);font-weight:800;font-size:clamp(22px,3.6vw,46px);letter-spacing:-.01em;line-height:1.02;display:inline-block;min-height:1em;
            background:linear-gradient(180deg,#fff 30%,#a9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(94,242,255,.45))}
   #bubble span::after{content:"_";font-weight:400;color:var(--cyan);-webkit-text-fill-color:var(--cyan);animation:blink 1s steps(1) infinite;margin-left:2px}
-  .replay{position:fixed;left:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(8,11,22,.6);border:1px solid var(--line);padding:6px 10px;border-radius:6px;cursor:pointer}
+  .replay{position:fixed;left:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(8,11,22,.6);border:1px solid var(--line);padding:6px 12px;min-height:44px;border-radius:6px;cursor:pointer}
   .replay:hover{color:var(--cyan);border-color:var(--cyan)}
   @media (max-width:700px){.replay{left:auto;right:26px;top:22px;bottom:auto}}
-  .skip{position:fixed;right:22px;bottom:20px;z-index:106;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:6px;cursor:pointer}
+  .skip{position:fixed;right:22px;bottom:20px;z-index:106;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.2);padding:7px 12px;min-height:44px;border-radius:6px;cursor:pointer}
   .skip:hover{color:#fff;border-color:#fff}
 
   /* ============ HUD ============ */
@@ -80,7 +79,9 @@
   @keyframes meter{from{transform:scaleX(.55)}to{transform:scaleX(.98)}}
   .hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--muted);z-index:7;text-align:center;white-space:nowrap}
   .hint kbd{border:1px solid var(--line);background:var(--bg2);padding:1px 6px;border-radius:4px;color:var(--text)}
-  .hint button{all:unset;cursor:pointer;color:var(--cyan);border-bottom:1px dashed var(--cyan)}
+  .hint button{all:unset;position:relative;cursor:pointer;color:var(--cyan);border-bottom:1px dashed var(--cyan)}
+  .hint button::after{content:"";position:absolute;inset:-15px -16px}   /* zone tactile de 44 px sans changer l'affichage */
+  .hint button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
 
   /* ============ CORE ============ */
   .core{position:fixed;left:0;top:0;z-index:4;transform:translate(-50%,-50%);text-align:center;pointer-events:none;will-change:transform;width:max-content}
@@ -117,6 +118,7 @@
   .panel::before{content:"";position:absolute;left:-1px;top:0;width:2px;height:100%;background:linear-gradient(180deg,transparent,var(--cyan),var(--violet),transparent);animation:sweep 3s linear infinite;background-size:100% 200%}
   @keyframes sweep{to{background-position:0 200%}}
   .panel.open{transform:none}
+  .panel:not(.open){visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}   /* fermé : hors de l'ordre de tabulation */
   .ph{padding:24px 30px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;position:relative}
   .ph .cmd{color:var(--muted)} .ph .cmd b{color:var(--cyan);font-weight:400}
   .ph .res{color:var(--violet);margin-top:6px}
@@ -134,7 +136,7 @@
   .idcard{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:end;margin-bottom:24px;border-bottom:1px solid rgba(94,242,255,.2);position:relative}
   .idcard::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet),transparent)}
   .idph{position:relative;height:188px;display:flex;align-items:flex-end}
-  .idph img{width:150px;display:block;filter:drop-shadow(0 0 18px rgba(94,242,255,.35));animation:holo 4s infinite steps(1)}
+  .idph img{width:150px;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(94,242,255,.35));animation:holo 4s infinite steps(1)}
   .idph::before{content:"";position:absolute;inset:auto 10px 0;height:30px;background:radial-gradient(ellipse at center bottom,rgba(94,242,255,.45),transparent 70%)}
   @keyframes holo{0%,90%,100%{opacity:1;transform:none}91%{opacity:.6;transform:translateX(3px)}93%{opacity:1;transform:translateX(-2px)}95%{opacity:.8;transform:none}}
   .idcard > div:last-child{padding-bottom:18px}
@@ -211,6 +213,7 @@
         background:linear-gradient(180deg,rgba(14,16,32,.97),rgba(5,6,12,.98));border:1px solid rgba(139,92,255,.35);border-bottom:0;border-radius:14px 14px 0 0;
         transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font-family:var(--mono);font-size:13px;box-shadow:0 -20px 80px rgba(139,92,255,.2)}
   .term.open{transform:translate(-50%,0)}
+  .term:not(.open){visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
   .tbar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px}
   .orb{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--cyan) 30%,var(--violet));box-shadow:0 0 14px var(--violet);animation:pulse 2s infinite}
   @keyframes pulse{50%{transform:scale(.8);opacity:.7}}
@@ -223,7 +226,7 @@
   .tin input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--cyan)}
 
   /* ============ MODE RECRUTEUR / CV ============ */
-  .cvbtn{position:fixed;right:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:#04050a;background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;padding:7px 12px;border-radius:6px;cursor:pointer;font-weight:700;box-shadow:0 0 24px rgba(94,242,255,.25)}
+  .cvbtn{position:fixed;right:40px;bottom:30px;z-index:8;font-family:var(--mono);font-size:11px;color:#04050a;background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;padding:7px 14px;min-height:44px;border-radius:6px;cursor:pointer;font-weight:700;box-shadow:0 0 24px rgba(94,242,255,.25)}
   .cvbtn:hover{filter:brightness(1.15)}
   @media (max-width:700px){.cvbtn{right:auto;left:26px;top:22px;bottom:auto}.hud .info{display:none}}
   #cvmode{position:fixed;inset:0;z-index:60;background:rgba(3,4,10,.86);backdrop-filter:blur(10px);overflow:auto;display:none;padding:70px 16px 40px}
@@ -233,7 +236,7 @@
   .cvbar button{font-family:var(--mono);font-size:12px;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:rgba(14,18,32,.9);color:var(--text)}
   .cvbar button.pri{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04050a;border:0;font-weight:700}
   /* ---- CV : mise en page sobre, lisible et imprimable sur une page A4 ---- */
-  .sheet{--ink:#14171f;--ink2:#4a5263;--ink3:#7a8396;--acc:#1f4fd1;--line:#dfe3ea;--soft:#f4f6fa;
+  .sheet{--ink:#14171f;--ink2:#4a5263;--ink3:#646d7e;--acc:#1f4fd1;--line:#dfe3ea;--soft:#f4f6fa;
     max-width:820px;margin:0 auto;background:#fff;color:var(--ink);font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.5;
     border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
   .sheet a{color:inherit;text-decoration:none}
@@ -247,8 +250,8 @@
   .sheet .bd{display:grid;grid-template-columns:1fr 250px}
   .sheet .col{padding:24px 32px 28px 40px}
   .sheet .col+.col{padding:24px 32px 28px 26px;background:var(--soft);border-left:1px solid var(--line)}
-  .sheet h3{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:22px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line)}
-  .sheet h3:first-child{margin-top:0}
+  .sheet h2{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:22px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+  .sheet h2:first-child{margin-top:0}
   .sheet p{margin:0 0 6px;color:var(--ink2)}
   .sheet .it{margin-bottom:14px;break-inside:avoid}
   .sheet .it .l1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -281,7 +284,7 @@
     .sheet h1{font-size:22pt}.sheet .hl{font-size:11pt}.sheet .ct{font-size:9pt;margin-top:3mm}
     .sheet .bd{flex:1;grid-template-columns:1fr 62mm}
     .sheet .col{padding:6mm 7mm 8mm 13mm}.sheet .col+.col{padding:6mm 10mm 8mm 6mm}
-    .sheet h3{font-size:8.6pt;margin:4.5mm 0 2mm;padding-bottom:1mm}
+    .sheet h2{font-size:8.6pt;margin:4.5mm 0 2mm;padding-bottom:1mm}
     .sheet .it{margin-bottom:3mm}.sheet .it b{font-size:10.2pt}.sheet .it .dt,.sheet .it .org{font-size:9pt}
     .sheet .it p,.sheet ul{font-size:9.2pt}
     .sheet .sk{margin-bottom:2.6mm}.sheet .sk b,.sheet .ed b{font-size:9.4pt}.sheet .ed span{font-size:8.8pt}.sheet .ed{margin-bottom:2.4mm}
@@ -289,7 +292,7 @@
   }
   @media (max-width:700px){
     .hud .meta{display:none}
-    .hint{font-size:11px;bottom:22px}
+    .hint{font-size:11px;bottom:22px;white-space:normal;width:calc(100% - 32px);line-height:1.9}
     .node .name{font-size:11px}.node .ip{display:none}
     .core p{font-size:11px}.core .tag{font-size:9px}
     .facts b{font-size:20px}
@@ -302,16 +305,16 @@
 
 <noscript><div style="max-width:720px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;color:#e4ecff;line-height:1.6">
 <h1>Hicham DJAMA</h1><p>Administrateur réseaux &amp; systèmes (INSEI, CDI) · Paris · Réseaux, cybersécurité, systèmes, développement.</p>
-<p>Compétences : configuration de parc réseau, switchs, Office 365 / Microsoft 365, Proxmox, Trend Micro Apex One, PowerShell, PHP, Python, SQL.</p>
+<p>Compétences : configuration de parc réseau, switchs, Microsoft 365, Proxmox, Trend Micro Apex One, PowerShell, PHP, Python, SQL.</p>
 <p>Profils : <a style="color:#5ef2ff" href="https://www.linkedin.com/in/hicham-djama-5186291b6/">LinkedIn</a> · <a style="color:#5ef2ff" href="https://github.com/Hichamovixh">GitHub</a></p>
-<p>Active JavaScript pour découvrir la version interactive du portfolio et ses coordonnées.</p></div></noscript>
+<p>Activez JavaScript pour découvrir la version interactive du portfolio et ses coordonnées.</p></div></noscript>
 <!-- INTRO -->
 <div id="intro" aria-hidden="true"><canvas id="ic"></canvas><div id="loader"><div class="lt">INITIALISATION<span>…</span></div><div class="lb"><i></i></div><small>chargement de l'intro</small></div></div>
 <canvas id="sam" aria-hidden="true"></canvas>
 <div id="bubble" aria-hidden="true"><small>// connexion établie</small><span></span></div>
 <div class="flash" id="flash"></div>
 <button class="cvbtn" id="cvopen" title="Version CV lisible et imprimable">▤ version CV</button>
-<div id="cvmode" aria-hidden="true"><div class="cvbar"><button id="cvclose">← retour au site</button><button class="pri" id="cvprint">imprimer / enregistrer en PDF</button></div><div class="cvwrap"></div></div>
+<div id="cvmode" aria-hidden="true"><div class="cvbar"><button id="cvclose">← retour au site</button><button id="cvlang" lang="en">English version</button><button class="pri" id="cvprint">imprimer / enregistrer en PDF</button></div><div class="cvwrap"></div></div>
 <button class="replay" id="replay" title="Rejouer l'intro">↻ rejouer l'intro</button>
 <button class="skip" id="skip">passer l'intro ›</button>
 
@@ -340,7 +343,7 @@
   <p>Réseaux <span>·</span> cybersécurité <span>·</span> systèmes <span>·</span> code</p>
 </div>
 
-<div class="hint" id="hint">Sélectionne un nœud (<kbd>1</kbd>–<kbd>6</kbd>), ou parle à mon <button id="openTerm">IA</button> (<kbd>²</kbd>)</div>
+<div class="hint" id="hint">Sélectionnez un nœud (<kbd>1</kbd>–<kbd>6</kbd>), ou parlez à mon <button id="openTerm">IA</button> (<kbd>²</kbd>)</div>
 </main>
 
 <aside class="panel" id="panel" aria-hidden="true">
@@ -353,9 +356,9 @@
 </aside>
 
 <div class="term" id="term" aria-hidden="true">
-  <div class="tbar"><i class="orb"></i><span><b>ASSISTANT.IA</b> — pose une question ou tape <b>help</b></span><button id="tclose">fermer ✕</button></div>
+  <div class="tbar"><i class="orb"></i><span><b>ASSISTANT.IA</b> — posez une question ou tapez <b>help</b></span><button id="tclose">fermer ✕</button></div>
   <div class="tout" id="tout"></div>
-  <div class="tin"><label for="tinput">›</label><input id="tinput" autocomplete="off" spellcheck="false" placeholder="ex. « montre-moi tes projets »" aria-label="Message"></div>
+  <div class="tin"><label for="tinput">›</label><input id="tinput" autocomplete="off" spellcheck="false" placeholder="ex. « montrez-moi vos projets »" aria-label="Message"></div>
 </div>
 
 <script>
@@ -375,13 +378,13 @@ const PROFILE={
   summary:[
     `Je suis un profil <strong>hybride</strong> : réseaux, systèmes, cybersécurité et développement. Ce qui me plaît, c'est de comprendre une infrastructure de bout en bout, du câble jusqu'au cloud, du paquet réseau jusqu'à l'application qui tourne dessus, puis de la rendre <strong>plus fiable, plus sûre et plus automatisée</strong>.`,
     `Depuis septembre 2024, je suis <strong>administrateur réseaux et systèmes à l'INSEI</strong>. J'y gère une grande partie du <strong>réseau et des switchs</strong>, j'ai piloté de A à Z le <strong>déploiement de Microsoft 365</strong> (planification, configuration, administration), et j'automatise le service avec des <strong>scripts PowerShell planifiés</strong> qui traitent les demandes. Fort de ma licence de développeur web, je m'occupe aussi de tout le côté développement.`,
-    `En parallèle, je développe <strong>Signes</strong>, une application mobile (iOS, Android, web) pour apprendre la <strong>Langue des Signes Française</strong> en jouant, en <strong>React Native et TypeScript</strong>, et j'accompagne en <strong>indépendant</strong> des TPE et des indépendants : Microsoft 365, réseau, sites et automatisations.`],
+    `En parallèle, je développe <strong>Signes</strong>, une application mobile (iOS, Android, web) pour apprendre la <strong>langue des signes française</strong> en jouant, en <strong>React Native et TypeScript</strong>, et j'accompagne en <strong>indépendant</strong> des TPE et des indépendants : Microsoft 365, réseau, sites et automatisations.`],
   cvTitle:'Administrateur réseaux & systèmes · Développeur web et mobile',   // titre affiché sous le nom, dans le CV
   cvPhoto:'',                                   // photo du CV (ex. 'assets/photo-cv.jpg', format portrait) — vide = pas de photo
   site:'https://hichamdjama.fr',
   // Profil court de la version CV imprimable (une page A4) : les missions détaillées sont déjà dans « Expérience ».
   cvSummary:[
-    `Profil <strong>hybride</strong> réseaux, systèmes, cybersécurité et développement : je comprends une infrastructure de bout en bout, du switch au cloud jusqu'à l'application, et je la rends <strong>plus fiable, plus sûre et plus automatisée</strong>. En parallèle, je développe <strong>Signes</strong>, une appli mobile en <strong>React Native / TypeScript</strong> pour apprendre la Langue des Signes Française.`],
+    `Profil <strong>hybride</strong> réseaux, systèmes, cybersécurité et développement : je comprends une infrastructure de bout en bout, du switch au cloud jusqu'à l'application, et je la rends <strong>plus fiable, plus sûre et plus automatisée</strong>. En parallèle, je développe <strong>Signes</strong>, une appli mobile en <strong>React Native / TypeScript</strong> pour apprendre la langue des signes française.`],
   seekingText:`Un poste en <strong>CDI</strong> à <strong>Paris / Île-de-France</strong>, dans une équipe où je peux faire le lien entre l'infrastructure, la sécurité et le code, et continuer à monter en compétences sur des projets concrets.`
 };
 const MODULES=[
@@ -402,7 +405,7 @@ const CERTS=[
 const PROJECTS=[
   {t:'Signes, appli pour apprendre la LSF',y:'2026',
    s:`Appli mobile iOS/Android/web façon Duolingo : 200+ signes, mini-jeux, révisions espacées, parcours thématiques ; React Native, TypeScript, tests.`,
-   d:`Application mobile (<strong>iOS, Android et web</strong>) pour apprendre la <strong>Langue des Signes Française</strong> en jouant : plus de 200 signes, mini-jeux générés automatiquement, XP, série et cœurs, <strong>révisions espacées</strong> (méthode des boîtes), alphabet et épellation, parcours thématiques (famille, santé…) avec examens, et rappels quotidiens. Chaque vidéo passe par une <strong>chaîne d'import</strong> qui trace sa licence et son auteur et exige une vérification humaine avant d'être montrée. Prochaine étape : la <strong>reconnaissance des signes par la caméra</strong>, en local dans le navigateur (MediaPipe, TensorFlow.js).`,
+   d:`Application mobile (<strong>iOS, Android et web</strong>) pour apprendre la <strong>langue des signes française</strong> en jouant : plus de 200 signes, mini-jeux générés automatiquement, XP, série et cœurs, <strong>révisions espacées</strong> (méthode des boîtes), alphabet et épellation, parcours thématiques (famille, santé…) avec examens, et rappels quotidiens. Chaque vidéo passe par une <strong>chaîne d'import</strong> qui trace sa licence et son auteur et exige une vérification humaine avant d'être montrée. Prochaine étape : la <strong>reconnaissance des signes par la caméra</strong>, en local dans le navigateur (MediaPipe, TensorFlow.js).`,
    tags:['React Native','Expo','TypeScript','Jest','Accessibilité']},
   {t:'Loupe Web',y:'2026',site:'https://loupeweb.tech/',
    s:`Test gratuit de site web en 2 minutes dans un vrai navigateur : accessibilité (EAA), sécurité, mentions légales, cookies, SEO, rapidité.`,
@@ -422,22 +425,28 @@ const PROJECTS=[
    tags:['JavaScript','JSON','Automatisation IA','Veille']},
   {t:'Ce portfolio',y:'2026',url:'https://github.com/Hichamovixh/cybercv',cv:false,
    s:`Site interactif (Canvas, animation, assistant en console) + CV imprimable générés depuis les mêmes données.`,
-   d:`Intro animée en cyber-samouraï, noyau neuronal 3D, assistant IA en console et <strong>version CV imprimable</strong> générée à partir des mêmes données, sans aucune librairie.`,
+   d:`Intro animée en cyber-samouraï, noyau neuronal 3D, assistant IA en console et <strong>version CV imprimable</strong> générée à partir des mêmes données, sans aucune bibliothèque.`,
    tags:['JavaScript','Canvas','HTML / CSS']}];
-// Services proposés en indépendant. price : laisse '' pour afficher « tarif sur demande »
+// Services proposés en indépendant (mêmes offres que services.html). price : laisse '' pour afficher « sur devis »
 const SERVICES=[
+  {t:'Votre site réparé',for:'Commerces, artisans, cabinets',price:'',delay:'2 à 5 jours',
+   d:`On garde votre site et on corrige tout ce qui cloche : <strong>liens, boutons, numéros et formulaires</strong> qui fonctionnent, textes de modèle, fautes et horaires corrigés, affichage propre sur téléphone et HTTPS.`,
+   tags:['Site web','Correction','Mobile']},
+  {t:'Site + rendez-vous en ligne',for:'Salons, instituts, garages, auto-écoles',price:'',delay:'1 à 2 semaines',
+   d:`Un site clair et rapide qui donne envie de vous contacter, avec <strong>réservation en ligne</strong> et rappels automatiques pour réduire les rendez-vous oubliés.`,
+   tags:['Site web','Prise de rendez-vous','UX / UI']},
+  {t:'Demandes de devis centralisées',for:'Artisans, TPE',price:'',delay:'1 semaine',
+   d:`Un <strong>formulaire de devis avec photos</strong> sur votre site, toutes les demandes au même endroit et numérotées, un accusé de réception au client et la <strong>relance automatique</strong> des devis en attente.`,
+   tags:['Formulaire de devis','Relances','Suivi']},
   {t:'Payé à temps, sans y penser',for:'Auto-entrepreneurs',price:'',delay:'2 à 3 jours',
    d:`Relances <strong>automatiques</strong> des factures impayées, devis et factures <strong>personnalisés à votre image</strong>, et passage à la <strong>facture électronique</strong> sur une plateforme agréée, avant l'obligation d'émission de septembre 2027.`,
    tags:['Relances','Devis & factures','Facture électronique']},
-  {t:'Site vitrine et rendez-vous en ligne',for:'Commerces, artisans, indépendants',price:'',delay:'1 à 2 semaines',
-   d:`Un site clair et rapide qui donne envie de vous contacter, avec <strong>réservation en ligne</strong> et rappels automatiques pour réduire les rendez-vous oubliés.`,
-   tags:['Site web','Prise de rendez-vous','UX / UI']},
-  {t:'Automatisations sur mesure',for:'TPE et PME',price:'',delay:'selon le besoin',
-   d:`Les tâches répétitives qui tournent toutes seules : demandes centralisées, documents générés en un clic, justificatifs classés pour le comptable, alertes et rapports automatiques.`,
-   tags:['n8n','Python','PowerShell','API']},
-  {t:'Informatique de petite structure',for:'TPE, associations, cabinets',price:'',delay:'selon le parc',
+  {t:'Microsoft 365, réseau et Wi-Fi',for:'Petites structures',price:'',delay:'selon le parc',
    d:`Mise en place ou remise à plat de <strong>Microsoft 365</strong>, du réseau et de la <strong>protection des postes</strong>, avec une prise en main simple pour l'équipe.`,
-   tags:['Microsoft 365','Réseau','Sécurité des postes']}];
+   tags:['Microsoft 365','Réseau','Sécurité des postes']},
+  {t:'Automatisations et renfort technique',for:'TPE, PME, agences web',price:'',delay:'selon le besoin',
+   d:`Les tâches répétitives qui tournent toutes seules : demandes centralisées, documents générés en un clic, justificatifs classés pour le comptable, alertes et rapports automatiques. Les agences web peuvent aussi me confier le côté technique.`,
+   tags:['n8n','Python','PowerShell','API']}];
 // type : 'xp' (expérience) ou 'edu' (formation)
 // ex:true = ligne d'exemple, à remplacer (un petit badge l'indique) ; missions : liste affichée sous l'étape
 const PARCOURS=[
@@ -454,18 +463,59 @@ const PARCOURS=[
              'Sites avec prise de rendez-vous, devis et relances automatisés',
              'Automatisations sur mesure (n8n, Python, PowerShell)']}];
 const EXEMPLE={competences:false, projets:false, parcours:false};
+// Version anglaise du CV (bouton EN de la vue CV, ou lien direct #cv-en).
+// À garder alignée sur les données françaises ci-dessus quand elles changent.
+const CV_EN={
+  title:'Network & Systems Administrator · Web and Mobile Developer',
+  summary:`<strong>Hybrid</strong> profile across networks, systems, cybersecurity and development: I understand an infrastructure end to end, from the switch to the cloud to the application, and make it <strong>more reliable, more secure and more automated</strong>. On the side, I am building <strong>Signes</strong>, a <strong>React Native / TypeScript</strong> mobile app for learning French Sign Language.`,
+  seeking:'a permanent position in Paris / Île-de-France.',
+  xp:[
+    {t:'Network & Systems Administrator',w:'INSEI · permanent contract',d:'Sept. 2024 → present',dur:true,
+     missions:['Network administration: switch configuration and management',
+               'End-to-end Microsoft 365 rollout: planning, configuration, administration',
+               'Automation of the IT service and request handling with scheduled PowerShell scripts',
+               'Development of internal tools']},
+    {t:'Freelance: automation, web and IT',w:'Small businesses and sole traders · alongside my job',d:'2026 → present',
+     missions:['Microsoft 365, networking and endpoint protection for small businesses',
+               'Websites with online booking, automated quotes and payment reminders',
+               'Custom automations (n8n, Python, PowerShell)']}],
+  projects:{
+    'Signes, appli pour apprendre la LSF':{t:'Signes, a French Sign Language learning app',
+      s:'Duolingo-style iOS/Android/web app: 200+ signs, mini-games, spaced repetition, themed learning paths; React Native, TypeScript, tests.'},
+    'Loupe Web':{t:'Loupe Web',
+      s:'Free 2-minute website check in a real browser: accessibility (EAA), security, legal notices, cookies, SEO, speed.'},
+    'Atelier Factures':{t:'Atelier Factures',
+      s:'Quote and invoice generator: VAT per line, deposit, signature, PDF export; data kept on the device.'},
+    'Ronde de marché':{t:'Market round-up',
+      s:'Market dashboard refreshed 4 times a day by GitHub Actions (Python collector, fallback sources, tests); alerts via n8n.'}},
+  edu:[
+    {t:'UX/UI Web Designer',w:'Bachelor level · Doranco'},
+    {t:'Web Developer',w:'Bachelor\'s degree'},
+    {t:'Networks & IT Systems',w:'French baccalauréat'}],
+  skills:[
+    {group:'Networking',items:['Network infrastructure configuration','Switches (configuration, VLANs)']},
+    {group:'Systems & cloud',items:['Microsoft 365: rollout and administration','Entra ID (users, groups, access) · Exchange Online','Proxmox VE (virtualisation)']},
+    {group:'Cybersecurity',items:['Trend Micro Apex One (endpoint protection)','User accounts and access rights management']},
+    {group:'Automation',items:['PowerShell (scheduled scripts)','Python','n8n','Git, GitHub Actions (CI/CD)']},
+    {group:'Web & mobile development',items:['TypeScript, JavaScript, Node.js, HTML / CSS','React, React Native (Expo)','PHP, SQL','Automated testing (Jest, Playwright), ESLint','UX / UI, accessibility']}],
+  certs:[
+    {t:'Proxmox',d:'Virtualisation (Proxmox VE)'},
+    {t:'Trend Micro Apex One',d:'Endpoint protection and security'}],
+  labels:{profile:'Profile',seeking:'Looking for:',experience:'Experience',projects:'Projects',education:'Education',skills:'Skills',certs:'Certifications',age:'years old'}
+};
 /* =========================================================== */
 
 const NAME=PROFILE.name, EMAIL=PROFILE.email, PHONE=PROFILE.phone, PHONE_INTL=PROFILE.phoneIntl, CITY=PROFILE.city;
 const AGE=(()=>{const n=new Date(),[y,m,d]=PROFILE.birth;let a=n.getFullYear()-y;if(n<new Date(n.getFullYear(),m,d))a--;return a})();
 const since=(()=>{const [y,m,d]=PROFILE.job.since,n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()-m)-(n.getDate()<d?1:0);const a=Math.floor(mo/12),r=mo%12;return (a?a+' an'+(a>1?'s':''):'')+(a&&r?' ':'')+(r?r+' mois':'')||'1 mois'})();
 const pd=h=>h.d+(h.dur?' · '+since:'');
+const sinceEn=(()=>{const [y,m,d]=PROFILE.job.since,n=new Date();const mo=(n.getFullYear()-y)*12+(n.getMonth()-m)-(n.getDate()<d?1:0);const a=Math.floor(mo/12),r=mo%12;return [a?a+' yr'+(a>1?'s':''):'',r?r+' mo'+(r>1?'s':''):''].filter(Boolean).join(' ')||'1 mo'})();
 const exTag='<em class="extag">exemple</em>';
 const exBadge=k=>EXEMPLE[k]?`<div class="exbadge">⚠ ${k==='competences'?'niveaux à confirmer':'contenu d\'exemple — à remplacer par tes vraies infos'}</div>`:'';
 const SECTIONS = {
   apropos:{label:'À propos', ip:'10.0.0.2', port:'80', html:`
     <div class="idcard">
-      <div class="idph"><img src="assets/holo.webp" alt="Hicham DJAMA"></div>
+      <div class="idph"><img src="assets/holo.webp" width="480" height="600" decoding="async" alt="Portrait de Hicham Djama"></div>
       <div>
         <p class="sub">// ID · ${AGE} ans · ${CITY}, France</p>
         <h2 class="dec">Bonjour, moi c'est ${PROFILE.first}.</h2>
@@ -499,13 +549,13 @@ const SECTIONS = {
     <h2 class="dec">Ce que je peux réaliser pour vous</h2>
     <p class="sub">// en indépendant · prix fixe annoncé avant de commencer</p>
     <p>En plus de mon poste, je mets mes compétences au service des <strong>indépendants et des petites entreprises</strong> : moins de temps perdu, moins d'impayés, des outils qui travaillent pour vous.</p>
-    ${SERVICES.map(v=>`<div class="proj"><div class="top"><h4>${v.t}</h4><span class="yr">${v.price||'tarif sur demande'} · ${v.delay}</span></div><p class="sub" style="margin:4px 0 8px">${v.for}</p><p>${v.d}</p><div class="tags">${v.tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')}
+    ${SERVICES.map(v=>`<div class="proj"><div class="top"><h4>${v.t}</h4><span class="yr">${v.price||'sur devis'} · ${v.delay}</span></div><p class="sub" style="margin:4px 0 8px">${v.for}</p><p>${v.d}</p><div class="tags">${v.tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')}
     <h3>// comment ça se passe</h3>
     <ol class="trace">${hop(1,'Un échange de 15 minutes','gratuit, par téléphone ou en visio','')}${hop(2,'Une proposition claire','ce que je fais, le délai, un prix fixe','')}${hop(3,'Mise en place et prise en main','vous restez maître de vos outils','')}</ol>
     <div class="contact">${PROFILE.booking?`<a href="${PROFILE.booking}" target="_blank" rel="noopener"><div><small>rendez-vous</small>réserver un échange de 15 min</div><span>↗</span></a>`:''}<a href="mailto:${EMAIL}?subject=Demande%20de%20prestation"><div><small>email</small>décrire mon besoin à ${EMAIL}</div><span>✉</span></a></div>`},
   contact:{label:'Contact', ip:'10.0.0.6', port:'25', html:`
     <h2 class="dec">Établir une connexion</h2>
-    <p>SYN envoyé. Il ne manque que ton ACK. Je réponds en général sous 24 h.</p>
+    <p>SYN envoyé. Il ne manque que votre ACK. Je réponds en général sous 24 h.</p>
     <div class="contact">
       <div class="row"><div><small>email</small>${EMAIL}</div><button class="btn" onclick="copyMail(this)">copier</button></div>
       ${PROFILE.booking?`<a href="${PROFILE.booking}" target="_blank" rel="noopener"><div><small>rendez-vous</small>réserver un échange de 15 min</div><span>↗</span></a>`:''}
@@ -520,7 +570,7 @@ const SECTIONS = {
 function row(p,s,n){return `<tr><td>${p}/tcp</td><td class="${s}">${s==='open'?'open':'filtered'}</td><td>${n}</td></tr>`}
 function proj(t,y,d,tags,url,site){const ln=[site?`<a href="${site}" target="_blank" rel="noopener">site ↗</a>`:'',url?`<a href="${url}" target="_blank" rel="noopener">code ↗</a>`:''].filter(Boolean).join(' · ');return `<div class="proj"><div class="top"><h4>${t}</h4><span class="yr">${[y,ln].filter(Boolean).join(' · ')}</span></div><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
 function hop(n,t,w,d,mis){const ms=(n*3.2+Math.random()*4).toFixed(1);const meta=[w,d?`<span class="ms">${d}</span>`:''].filter(Boolean).join(' · ');return `<li><span class="hop">${String(n).padStart(2,'0')}</span><div><div class="t">${t}</div><div class="w">${meta?meta+' · ':''}${ms} ms</div>${mis?`<ul class="mis">${mis.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div></li>`}
-function copyMail(b){try{navigator.clipboard.writeText(EMAIL).then(()=>{b.textContent='copié ✓'},()=>{b.textContent='sélectionne le texte'})}catch(e){b.textContent='sélectionne le texte'}}
+function copyMail(b){try{navigator.clipboard.writeText(EMAIL).then(()=>{b.textContent='copié ✓'},()=>{b.textContent='sélectionnez le texte'})}catch(e){b.textContent='sélectionnez le texte'}}
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const keys = Object.keys(SECTIONS);
@@ -635,7 +685,8 @@ function openSection(k){
 }
 function decrypt(el){if(reduce)return;const txt=el.textContent,G='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/';let f=0;const tot=18;
   const it=setInterval(()=>{f++;el.textContent=[...txt].map((c,i)=>c===' '||i<txt.length*f/tot?c:G[Math.random()*G.length|0]).join('');if(f>=tot){clearInterval(it);el.textContent=txt}},28)}
-function closePanel(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');nodes.forEach(x=>x.el.classList.remove('active'));current=null;history.replaceState(null,'',location.pathname+location.search)}
+function closePanel(){if(panel.contains(document.activeElement)){const n=nodes.find(x=>x.k===current);(n?n.el:$('cvopen')).focus({preventScroll:true})}
+  panel.classList.remove('open');panel.setAttribute('aria-hidden','true');nodes.forEach(x=>x.el.classList.remove('active'));current=null;history.replaceState(null,'',location.pathname+location.search)}
 $('pclose').onclick=closePanel;
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(SECTIONS[k]&&k!==current)openSection(k)});
 
@@ -649,23 +700,23 @@ function say(text,then){ // AI typing effect
     if(i<text.length)setTimeout(step,reduce?0:14);else{typing=false;then&&then()}};step();
 }
 function openTerm(){term.classList.add('open');term.setAttribute('aria-hidden','false');setTimeout(()=>tin.focus(),200);
-  if(!tout.dataset.init){tout.dataset.init=1;say(`Bonjour, je suis l'assistant de ${NAME}. Demande-moi ses projets, ses compétences, son parcours ou comment le contacter. Les commandes classiques marchent aussi : tape help.`)}}
+  if(!tout.dataset.init){tout.dataset.init=1;say(`Bonjour, je suis l'assistant de ${NAME}. Demandez-moi ses projets, ses compétences, son parcours ou comment le contacter. Les commandes classiques marchent aussi : tapez help.`)}}
 function closeTerm(){term.classList.remove('open');term.setAttribute('aria-hidden','true');tin.blur()}
 $('openTerm').onclick=openTerm;$('tclose').onclick=closeTerm;
 
 const INTENTS=[
-  {k:'services',re:/service|prestation|tarif|prix|combien|offre|freelance|ind[ée]pendant|mission|devis|factur|relance|site web|automatis|rendez|rdv/,a:`En indépendant, ${PROFILE.first} propose : relances automatiques et facture électronique pour auto-entrepreneurs, sites vitrines avec prise de rendez-vous, automatisations sur mesure et informatique de petite structure (Microsoft 365, réseau, sécurité). J'ouvre le détail.`},
+  {k:'services',re:/service|prestation|tarif|prix|combien|offre|freelance|ind[ée]pendant|mission|devis|factur|relance|site web|automatis|rendez|rdv/,a:`En indépendant, ${PROFILE.first} propose : réparation de sites, sites avec prise de rendez-vous en ligne, demandes de devis centralisées, relances automatiques et facture électronique pour auto-entrepreneurs, Microsoft 365 et réseau pour les petites structures, automatisations et renfort technique. J'ouvre le détail.`},
   {k:'projets',re:/proj|réalis|realis|portfolio|construit|github|code/,a:`Voici ses projets : Signes, une appli mobile façon Duolingo pour apprendre la LSF (React Native, TypeScript), Loupe Web, un test gratuit de site web (accessibilité, sécurité, SEO) sur loupeweb.tech, un générateur de devis et factures, un tableau de bord des marchés automatisé (GitHub Actions + n8n), une veille d'offres pilotée par IA, et ce portfolio.`},
-  {k:'competences',re:/comp[ée]t|skill|langage|techno|stack|sait faire|outil|niveau/,a:`Analyse terminée : configuration de parc réseau et switchs, Office 365, Proxmox, PowerShell, PHP, Python, SQL. Certifié Proxmox et Trend Micro Apex One.`},
+  {k:'competences',re:/comp[ée]t|skill|langage|techno|stack|sait faire|outil|niveau/,a:`Analyse terminée : configuration de parc réseau et switchs, Microsoft 365 (Entra ID, Exchange Online), Proxmox, PowerShell, Python, n8n, TypeScript, React Native, PHP, SQL. Certifié Proxmox et Trend Micro Apex One.`},
   {k:'#cv',re:/\bcv\b|pdf|imprim|r[ée]sum[ée]/,a:`Je génère sa version CV, lisible et imprimable.`},
   {k:'parcours',re:/parcours|[ée]tud|dipl[oô]m|formation|exp[ée]rien|école|ecole/,a:`Je retrace son parcours, saut par saut.`},
   {k:'contact',re:/contact|mail|joindre|recrut|embauch|stage|alternance|dispo|linkedin/,a:`Excellente idée. Voici comment ouvrir une connexion avec lui.`},
-  {k:'apropos',re:/qui|pr[ée]sent|toi|lui|about|propos|bonjour|salut|hello/,a:`${NAME}, ${AGE} ans, basé à ${CITY} : administrateur réseaux et systèmes à l'INSEI depuis septembre 2024, profil hybride réseaux, cybersécurité, systèmes et développement, ouvert aux opportunités en CDI. Voici sa présentation.`}
+  {k:'apropos',re:/qui|pr[ée]sent|toi|vous|lui|about|propos|bonjour|salut|hello/,a:`${NAME}, ${AGE} ans, basé à ${CITY} : administrateur réseaux et systèmes à l'INSEI depuis septembre 2024, profil hybride réseaux, cybersécurité, systèmes et développement, ouvert aux opportunités en CDI. Voici sa présentation.`}
 ];
 const alias={about:'apropos',skills:'competences',projects:'projets',offres:'services',prestations:'services'};
 const resolve=a=>{a=(a||'').toLowerCase();return SECTIONS[a]?a:alias[a]};
 const CMDS={
-  help:()=>out(`<span class="m">Tu peux m'écrire en langage naturel, ou utiliser :</span>
+  help:()=>out(`<span class="m">Vous pouvez m'écrire en langage naturel, ou utiliser :</span>
 <span class="c">ls</span>               liste les nœuds
 <span class="c">open</span> &lt;nœud&gt;      ouvre une section
 <span class="c">ping</span> &lt;nœud&gt;      teste un nœud
@@ -691,7 +742,7 @@ const CMDS={
     out(`PING ${k} (${s.ip}) 56 octets.`);let i=0;const iv=setInterval(()=>{spawn(C,n,'#ff3dbb',.04);out(`64 octets de ${s.ip}: seq=${i+1} ttl=64 temps=${(4+Math.random()*18).toFixed(1)} ms`);if(++i>=4){clearInterval(iv);out('<span class="p">--- 0 % de perte ---</span>')}},420)},
   intro:()=>{closeTerm();closePanel();playIntro(true)},
   clear:()=>{tout.innerHTML=''},exit:()=>closeTerm(),
-  sudo:(...a)=>{const t=a.join(' ').toLowerCase();if(/hire|recrut|embauch/.test(t)){say(`[sudo] Accès accordé. Excellente décision. Ouverture du canal de contact…`,()=>{for(let i=0;i<24;i++)setTimeout(()=>{const n=nodes[i%nodes.length];spawn(C,n,i%2?'#ff3dbb':'#5ef2ff',.03)},i*40);setTimeout(()=>openSection('contact'),700)})}else say(`Accès refusé. Essaie plutôt : sudo hire hicham`)},
+  sudo:(...a)=>{const t=a.join(' ').toLowerCase();if(/hire|recrut|embauch/.test(t)){say(`[sudo] Accès accordé. Excellente décision. Ouverture du canal de contact…`,()=>{for(let i=0;i<24;i++)setTimeout(()=>{const n=nodes[i%nodes.length];spawn(C,n,i%2?'#ff3dbb':'#5ef2ff',.03)},i*40);setTimeout(()=>openSection('contact'),700)})}else say(`Accès refusé. Essayez plutôt : sudo hire hicham`)},
   history:()=>out(hist.map((h,i)=>`  ${i+1}  ${esc(h)}`).join('\n'))
 };
 tin.addEventListener('keydown',e=>{
@@ -700,8 +751,8 @@ tin.addEventListener('keydown',e=>{
     const [c,...a]=v.split(/\s+/);const f=CMDS[c.toLowerCase()];
     if(f)return f(...a);
     const low=v.toLowerCase();const it=INTENTS.find(x=>x.re.test(low));
-    if(it)say(it.a,()=>it.k==='#cv'?openCV():openSection(it.k));
-    else say(`Je n'ai pas cette information dans ma mémoire. Essaie « projets », « compétences », « parcours » ou « contact ».`);
+    if(it)say(it.a,()=>it.k==='#cv'?openCV('fr'):openSection(it.k));
+    else say(`Je n'ai pas cette information dans ma mémoire. Essayez « projets », « compétences », « parcours » ou « contact ».`);
   }
   else if(e.key==='ArrowUp'){if(hi>0){hi--;tin.value=hist[hi]}e.preventDefault()}
   else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;tin.value=hist[hi]}else{hi=hist.length;tin.value=''}e.preventDefault()}
@@ -724,51 +775,72 @@ addEventListener('keydown',e=>{
 
 /* ================== MODE RECRUTEUR (CV) ================== */
 const cvm=$('cvmode');
-function buildCV(){
-  const P=PROFILE;
+function buildCV(lang){
+  const P=PROFILE, en=lang==='en';
+  const L=en?CV_EN.labels:{profile:'Profil',seeking:'Recherche :',experience:'Expérience',projects:'Projets',education:'Formation',skills:'Compétences',certs:'Certifications',age:'ans'};
   // Expérience : le poste principal (en cours) d'abord, puis le reste du plus récent au plus ancien.
-  const xp=PARCOURS.filter(h=>h.type==='xp').slice().reverse().sort((a,b)=>(b.dur?1:0)-(a.dur?1:0));
-  const edu=PARCOURS.filter(h=>h.type==='edu').slice().reverse();
+  const xp=(en?CV_EN.xp:PARCOURS.filter(h=>h.type==='xp')).slice().reverse().sort((a,b)=>(b.dur?1:0)-(a.dur?1:0));
+  const edu=en?CV_EN.edu:PARCOURS.filter(h=>h.type==='edu').slice().reverse();
+  const projets=PROJECTS.filter(p=>p.cv!==false).map(p=>en&&CV_EN.projects[p.t]?{...p,...CV_EN.projects[p.t]}:p);
+  const groupes=en?CV_EN.skills:SKILLS.map(g=>({group:g.group.charAt(0).toUpperCase()+g.group.slice(1),items:g.items.map(i=>i[1])}));
+  const duree=h=>h.d?h.d+(h.dur?' · '+(en?sinceEn:since):''):'';
   const court=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
   const exp=h=>`<div class="it">
-      <div class="l1"><b>${h.t}</b><span class="dt">${h.d?pd(h):''}</span></div>
+      <div class="l1"><b>${h.t}</b><span class="dt">${duree(h)}</span></div>
       ${h.w?`<div class="org">${h.w}</div>`:''}
       ${h.missions?`<ul>${h.missions.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}</div>`;
   const proj=p=>`<div class="it">
       <div class="l1"><b>${p.t}</b><span class="dt">${[p.y,p.site?court(p.site):p.url?court(p.url):''].filter(Boolean).join(' · ')}</span></div>
       <p>${p.s||p.d}</p></div>`;
   const diplome=h=>`<div class="ed1"><b>${h.t}</b>${h.w?`<span>${h.w}</span>`:''}</div>`;
-  const titreDe=g=>g.group.charAt(0).toUpperCase()+g.group.slice(1);
-  return `<div class="sheet">
+  return `<div class="sheet" lang="${en?'en':'fr'}">
     <div class="hd">${P.cvPhoto?`<img src="${P.cvPhoto}" alt="${P.name}">`:''}
-      <div><h1>${P.name}</h1><div class="hl">${P.cvTitle||P.headline}</div>
-        <div class="ct"><span>${P.city} · ${AGE} ans</span><a href="tel:${P.phoneIntl}">${P.phone}</a><a href="mailto:${P.email}">${P.email}</a>
+      <div><h1>${P.name}</h1><div class="hl">${en?CV_EN.title:(P.cvTitle||P.headline)}</div>
+        <div class="ct"><span>${P.city} · ${AGE} ${L.age}</span><a href="tel:${P.phoneIntl}">${en?P.phoneIntl.replace(/^\+33(\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'+33 $1 $2 $3 $4 $5'):P.phone}</a><a href="mailto:${P.email}">${P.email}</a>
           <a href="${P.linkedin}" target="_blank" rel="noopener">linkedin.com/in/hicham-djama</a><a href="${P.github}" target="_blank" rel="noopener">${court(P.github)}</a>${P.site?`<a href="${P.site}" target="_blank" rel="noopener">${court(P.site)}</a>`:''}</div></div></div>
     <div class="bd">
       <div class="col">
-        <h3>Profil</h3>${(P.cvSummary||P.summary).map(p=>`<p>${p}</p>`).join('')}
-        <p><strong>Recherche :</strong> un ${P.seeking} à ${P.city} / Île-de-France.</p>
-        <h3>Expérience</h3>${xp.map(exp).join('')}
-        <h3>Projets</h3>${PROJECTS.filter(p=>p.cv!==false).map(proj).join('')}
-        <h3>Formation</h3>${edu.map(diplome).join('')}
+        <h2>${L.profile}</h2>${(en?[CV_EN.summary]:(P.cvSummary||P.summary)).map(p=>`<p>${p}</p>`).join('')}
+        <p><strong>${L.seeking}</strong> ${en?CV_EN.seeking:`un ${P.seeking} à ${P.city} / Île-de-France.`}</p>
+        <h2>${L.experience}</h2>${xp.map(exp).join('')}
+        <h2>${L.projects}</h2>${projets.map(proj).join('')}
+        <h2>${L.education}</h2>${edu.map(diplome).join('')}
       </div>
       <div class="col">
-        <h3>Compétences</h3>${SKILLS.map(g=>`<div class="sk"><b>${titreDe(g)}</b><ul>${g.items.map(i=>`<li>${i[1]}</li>`).join('')}</ul></div>`).join('')}
-        <h3>Certifications</h3>${CERTS.map(c=>`<div class="ed"><b>${c.t}</b><span>${c.d}</span></div>`).join('')}
+        <h2>${L.skills}</h2>${groupes.map(g=>`<div class="sk"><b>${g.group}</b><ul>${g.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}
+        <h2>${L.certs}</h2>${(en?CV_EN.certs:CERTS).map(c=>`<div class="ed"><b>${c.t}</b><span>${c.d}</span></div>`).join('')}
       </div>
     </div>
   </div>`;
 }
-function openCV(){closeTerm();closePanel();cvm.querySelector('.cvwrap').innerHTML=buildCV();cvm.classList.add('open');cvm.setAttribute('aria-hidden','false');cvm.scrollTop=0;if(location.hash!=='#cv')history.replaceState(null,'','#cv')}
-function closeCV(){cvm.classList.remove('open');cvm.setAttribute('aria-hidden','true');if(location.hash==='#cv')history.replaceState(null,'',location.pathname+location.search)}
-$('cvopen').onclick=openCV;$('cvclose').onclick=closeCV;
+let cvLang='fr';
+function openCV(lang){
+  if(lang==='en'||lang==='fr')cvLang=lang;
+  closeTerm();closePanel();
+  cvm.querySelector('.cvwrap').innerHTML=buildCV(cvLang);
+  const b=$('cvlang');b.textContent=cvLang==='en'?'version française':'English version';b.lang=cvLang==='en'?'fr':'en';
+  $('cvclose').textContent=cvLang==='en'?'← back to the site':'← retour au site';
+  $('cvprint').textContent=cvLang==='en'?'print / save as PDF':'imprimer / enregistrer en PDF';
+  document.title=cvLang==='en'?'Hicham DJAMA — CV (English)':TITRE_PAGE;
+  const ouverture=!cvm.classList.contains('open');if(ouverture)cvRetour=document.activeElement;
+  cvm.classList.add('open');cvm.setAttribute('aria-hidden','false');cvm.scrollTop=0;
+  if(ouverture)$('cvclose').focus({preventScroll:true});   // clavier : on entre dans le CV, Échap ramène où l'on était
+  const h=cvLang==='en'?'#cv-en':'#cv';if(location.hash!==h)history.replaceState(null,'',h);
+}
+let cvRetour=null;
+function closeCV(){if(cvm.contains(document.activeElement))(cvRetour&&cvRetour.isConnected&&cvRetour!==document.body?cvRetour:$('cvopen')).focus({preventScroll:true});
+  cvm.classList.remove('open');cvm.setAttribute('aria-hidden','true');document.title=TITRE_PAGE;if(location.hash==='#cv'||location.hash==='#cv-en')history.replaceState(null,'',location.pathname+location.search)}
+const TITRE_PAGE=document.title;
+$('cvopen').onclick=()=>openCV('fr');$('cvclose').onclick=closeCV;
+$('cvlang').onclick=()=>openCV(cvLang==='en'?'fr':'en');
 $('cvprint').onclick=()=>{try{window.print()}catch(e){}};
-addEventListener('hashchange',()=>{if(location.hash==='#cv')openCV()});
+addEventListener('hashchange',()=>{if(location.hash==='#cv')openCV('fr');else if(location.hash==='#cv-en')openCV('en')});
 
 /* ================== INTRO « PORTAIL » ================== */
 /* INTRO = 'portail' (rue cyberpunk → coup d'éclair → portail) ou 'samourai' (salle du supercalculateur) */
 const INTRO='portail';
-const PORT=new Image();PORT.src='assets/portail.webp';
+const PORT=new Image();
+const loadPort=()=>{if(!PORT.src)PORT.src='assets/portail.webp';return PORT};   // 2 Mo : chargé seulement si l'intro se joue
 const PF=30,PW=630,PH=1120,PC=6,FD=.12,PEND=PF*FD;           // 30 images, 0,12 s chacune
 function pFrame(c,f,x,y,w,h){f=Math.max(0,Math.min(PF-1,f));c.drawImage(PORT,(f%PC)*PW,Math.floor(f/PC)*PH,PW,PH,x,y,w,h)}
 function drawPortal(T){
@@ -1021,7 +1093,7 @@ function introLoop(now){
 function endIntro(){
   cancelAnimationFrame(iraf);introOn=false;intro.style.display='none';sam.style.display='none';skipBtn.style.display='none';bub.classList.remove('on');
   document.querySelectorAll('.half').forEach(e=>e.remove());
-  const k=location.hash.slice(1);if(k==='cv')openCV();else if(SECTIONS[k]&&!current)setTimeout(()=>openSection(k),200);
+  const k=location.hash.slice(1);if(k==='cv')openCV('fr');else if(k==='cv-en')openCV('en');else if(SECTIONS[k]&&!current)setTimeout(()=>openSection(k),200);
 }
 function playIntro(){
   try{sessionStorage.setItem('introSeen','1')}catch(e){}
@@ -1033,15 +1105,15 @@ function playIntro(){
   intro.style.display='block';intro.style.visibility='visible';sam.style.display='block';skipBtn.style.display='block';
   ist=performance.now();iraf=requestAnimationFrame(introLoop);
 }
-$('replay').onclick=()=>{closeTerm();closePanel();playIntro()};
+$('replay').onclick=()=>{closeTerm();closePanel();if(INTRO==='portail'&&!reduce)imgReady(loadPort()).then(playIntro);else playIntro()};
 skipBtn.onclick=e=>{e.stopPropagation();endIntro()};
 addEventListener('keydown',e=>{if(introOn&&e.key==='Escape')endIntro()});
 addEventListener('resize',()=>{if(introOn)isize()});
 const imgReady=i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r});
 (()=>{const deep=location.hash.slice(1);let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
-  if((deep&&(deep==='cv'||SECTIONS[deep]))||seen){$('loader').classList.add('gone');return endIntro()}   // lien direct ou déjà vue : on va droit au but
+  if((deep&&(deep==='cv'||deep==='cv-en'||SECTIONS[deep]))||seen){$('loader').classList.add('gone');return endIntro()}   // lien direct ou déjà vue : on va droit au but
   skipBtn.style.display='block';
-  Promise.race([Promise.all([document.fonts.ready,document.fonts.load("40px 'Dela Gothic One'",'斬ザッ').catch(()=>{}),INTRO==='portail'?imgReady(PORT):imgReady(IMG_SPR)]),new Promise(r=>setTimeout(r,6000))])
+  Promise.race([Promise.all([document.fonts.ready,document.fonts.load("40px 'Dela Gothic One'",'斬ザッ').catch(()=>{}),INTRO==='portail'?imgReady(loadPort()):imgReady(IMG_SPR)]),new Promise(r=>setTimeout(r,6000))])
     .then(()=>{if(!introOn&&intro.style.display==='none')return;$('loader').classList.add('gone');playIntro()});
 })();
 </script>

@@ -1,0 +1,22 @@
+# Contrôles du site : liens, images, ancres, JSON-LD, balises essentielles, sitemap, démos en noindex.
+# Lancés sur chaque pull request et à chaque arrivée sur main (avant que GitHub Pages ne publie).
+name: Vérifier le site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 .github/verifier.py
